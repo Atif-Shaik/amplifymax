@@ -632,6 +632,9 @@ public class PlaylistController {
 
         bannerViewController.setLyrics("");
 
+        bannerViewController.resetLikeButton();
+        mediaController.resetMediaSliderAndTime();
+
         mediaController.getMediaLoader().mediaPlayer.dispose(); // releasing audio resource and stopping music
 
         playPauseBtn.setGraphic(play);
@@ -645,6 +648,11 @@ public class PlaylistController {
         mediaController.setPlayIconToPlayPauseButton();
         mediaController.setMusicLoaded(false);
         mediaController.setPlaying(false);
+
+        for (int i = 0; i < 12; i++) {
+            VBox dummyCard = createDummyCards();
+            playlistSelectionArea.getChildren().add(dummyCard);
+        } // loop ends
     } // method ends
 
     public void setPlayIconToPlayPauseButton() {

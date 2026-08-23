@@ -504,4 +504,9 @@ public class BannerViewController {
         }
     } // end
 
+    public void resetLikeButton() {
+        likeButton.setGraphic(unlike);
+        isLiked = false;
+    } // end
+
 } // class ends

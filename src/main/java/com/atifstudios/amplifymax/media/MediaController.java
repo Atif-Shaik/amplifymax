@@ -582,4 +582,12 @@ public class MediaController {
         }
     } // method ends
 
+    public void resetMediaSliderAndTime() {
+        musicSlider.setMax(100);
+        musicSlider.setValue(50);
+
+        Live.set("00:00");
+        Length.set("00:00");
+    } // method ends
+
 } // class ends

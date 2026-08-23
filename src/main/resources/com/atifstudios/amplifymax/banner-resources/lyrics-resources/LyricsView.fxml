@@ -8,7 +8,7 @@
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.banner.lyrics.LyricsViewController"
-      prefHeight="470.0" prefWidth="500.0"
+      prefHeight="470.0" prefWidth="620.0"
       stylesheets="@LyricsViewStyle.css" spacing="5"
       alignment="TOP_LEFT">
     <HBox prefHeight="90" alignment="CENTER_LEFT" spacing="10">

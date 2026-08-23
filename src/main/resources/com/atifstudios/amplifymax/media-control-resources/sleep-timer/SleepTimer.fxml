@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.media.timer.SleepTimerController"
+      prefHeight="380.0" prefWidth="340.0"
+      stylesheets="@SleepTimerStyle.css" spacing="20">
+
+    <fx:define>
+        <ToggleGroup fx:id="time"/>
+    </fx:define>
+    <Label text="Sleep Timer" styleClass="title">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+    </Label>
+
+    <MFXRadioButton styleClass="time" text="5 minutes" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="5"/>
+        </userData>
+    </MFXRadioButton>
+    <MFXRadioButton styleClass="time" text="10 minutes" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="10"/>
+        </userData>
+    </MFXRadioButton>
+    <MFXRadioButton styleClass="time" text="15 minutes" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="15"/>
+        </userData>
+    </MFXRadioButton>
+    <MFXRadioButton styleClass="time" text="30 minutes" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="30"/>
+        </userData>
+    </MFXRadioButton>
+    <MFXRadioButton styleClass="time" text="45 minutes" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="45"/>
+        </userData>
+    </MFXRadioButton>
+    <MFXRadioButton styleClass="time" text="1 hour" toggleGroup="$time">
+        <VBox.margin>
+            <Insets left="30"/>
+        </VBox.margin>
+        <userData>
+            <Integer fx:value="60"/>
+        </userData>
+    </MFXRadioButton>
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="custom-box" prefHeight="30">
+        <VBox.margin>
+            <Insets left="30" right="30"/>
+        </VBox.margin>
+        <Label fx:id="timerLabel" styleClass="timer-label" prefWidth="110">
+            <HBox.margin>
+                <Insets left="5"/>
+            </HBox.margin>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <MFXButton text="STOP TIMER" styleClass="stop-button" minHeight="20" prefHeight="20" prefWidth="95" onAction="#handleStopTimerButton">
+            <HBox.margin>
+                <Insets right="5"/>
+            </HBox.margin>
+        </MFXButton>
+    </HBox>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <MFXButton styleClass="set-button" text="SET TIMER" prefWidth="100" prefHeight="30" onAction="#handleSetTimerButton"/>
+        <MFXButton styleClass="close-button" text="CLOSE" prefWidth="70" prefHeight="30" onAction="#handleCancelButton">
+            <HBox.margin>
+                <Insets right="30"/>
+            </HBox.margin>
+        </MFXButton>
+    </HBox>
+</VBox>

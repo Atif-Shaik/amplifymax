@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXSlider?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox fx:id="mediaPane" alignment="TOP_CENTER" stylesheets="@MediaStyle.css" xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.atifstudios.amplifymax.media.MediaController">
+    <VBox alignment="CENTER" prefHeight="59.0" prefWidth="748.0" VBox.vgrow="ALWAYS">
+        <HBox fx:id="sliderHbox" alignment="CENTER" prefHeight="25.0">
+            <JFXSlider fx:id="musicSlider" onMousePressed="#handleSliderDragging"
+                       onMouseReleased="#handleSliderReleased" prefHeight="14.0" HBox.hgrow="NEVER"/>
+        </HBox>
+        <HBox alignment="CENTER" prefHeight="25.0" VBox.vgrow="NEVER">
+            <Label fx:id="liveMinute" text="00:00" textFill="WHITE" HBox.hgrow="ALWAYS">
+                <font>
+                    <Font name="Candara" size="16.0"/>
+                </font>
+            </Label>
+            <Region fx:id="regionOfLabel" HBox.hgrow="NEVER"/>
+            <Label fx:id="totalMinute" text="00:00" textFill="WHITE" HBox.hgrow="ALWAYS">
+                <font>
+                    <Font name="Candara" size="16.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </VBox>
+    <HBox alignment="CENTER" prefHeight="151.0" prefWidth="748.0" spacing="30.0" VBox.vgrow="ALWAYS">
+        <Button fx:id="volumeBtn" onAction="#handleVolumeButton" focusTraversable="false" prefHeight="30.0" prefWidth="30.0"
+                styleClass="transparent-button">
+            <HBox.margin>
+                <Insets right="20.0"/>
+            </HBox.margin>
+        </Button>
+        <Button fx:id="shuffleBtn" focusTraversable="false" onAction="#handleShuffle" prefHeight="30.0" prefWidth="30.0"
+                styleClass="transparent-button">
+            <HBox.margin>
+                <Insets right="20.0"/>
+            </HBox.margin>
+        </Button>
+        <Button focusTraversable="false" onAction="#handleBackward" prefHeight="40.0" prefWidth="40.0"
+                styleClass="round-button">
+            <graphic>
+                <FontIcon iconColor="#020617" iconLiteral="fas-fast-backward" iconSize="20"/>
+            </graphic>
+            <HBox.margin>
+                <Insets right="10.0"/>
+            </HBox.margin>
+        </Button>
+        <Button fx:id="playPauseBtn" focusTraversable="false" onAction="#handlePlayAndPause" prefHeight="70.0" prefWidth="70.0"
+                styleClass="round-button">
+            <graphic>
+                <FontIcon iconColor="#020617" iconLiteral="ci-play-filled" iconSize="50"/>
+            </graphic>
+        </Button>
+        <Button focusTraversable="false" onAction="#handleForward" prefHeight="40.0" prefWidth="40.0"
+                styleClass="round-button">
+            <graphic>
+                <FontIcon iconColor="#020617" iconLiteral="fas-fast-forward" iconSize="20"/>
+            </graphic>
+            <HBox.margin>
+                <Insets left="10.0"/>
+            </HBox.margin>
+        </Button>
+        <Button fx:id="loopBtn" focusTraversable="false" onAction="#handleLoop" prefHeight="30.0" prefWidth="30.0" styleClass="transparent-button">
+            <graphic>
+                <FontIcon iconColor="#ffffff" iconLiteral="ci-repeat" iconSize="20"/>
+            </graphic>
+            <HBox.margin>
+                <Insets left="20.0"/>
+            </HBox.margin>
+        </Button>
+        <Button focusTraversable="false" onAction="#handleSleepTimerButton" prefHeight="30.0" prefWidth="30.0" styleClass="transparent-button">
+            <graphic>
+                <FontIcon fx:id="timer" iconColor="#ffffff" iconLiteral="mdi-alarm-multiple" iconSize="20"/>
+            </graphic>
+            <HBox.margin>
+                <Insets left="20.0"/>
+            </HBox.margin>
+        </Button>
+    </HBox>
+</VBox>

@@ -1,0 +1,55 @@
+@font-face {
+    font-family: "Poppins Bold";
+    src: url("../../../../fonts/Poppins-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../../../../fonts/Poppins-Regular.ttf");
+}
+
+.custom-pane {
+    -fx-background-color: linear-gradient(to left, #0F172A, #020617);
+    -fx-background-radius: 30 30 30 30;
+    -fx-border-radius: 30 30 30 30;
+    -fx-border-color: #444444;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 10, 0.0, 0, 6);
+}
+
+.custom-button {
+    -fx-background-color: #0F172A;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
+}
+
+.title-label {
+    -fx-font-family: "Poppins Bold";
+    -fx-font-size: 25px;
+}
+
+.artist-label {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 15px;
+    -fx-text-fill: #ffffff;
+}
+
+.lyrics-label {
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-font-size: 15px;
+}
+
+.subtitle {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 13px;
+    -fx-text-fill: #99ffeb70;
+}
+
+.lyrics-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+

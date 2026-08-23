@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to play a song"/>
+    <HBox spacing="10" alignment="TOP_RIGHT">
+        <Label styleClass="followup-text" wrapText="true" text="Click the Folder icon and select any supported audio file from your device. AmplifyMax will instantly load the track, leaving it queued and ready to play."/>
+        <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
+            <Image url="@../../../../../../assets/screenshots/open_folder_button.png"/>
+            <HBox.margin>
+                <Insets top="5"/>
+            </HBox.margin>
+        </ImageView>
+    </HBox>
+</VBox>

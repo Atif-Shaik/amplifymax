@@ -1,0 +1,20 @@
+.root {
+    /* Global variable #f6f3f1 */
+    -bg-color: linear-gradient(to right, #0F172A, #020617);
+}
+
+.root-pane {
+    -fx-background-color: -bg-color;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #444444;
+    -fx-border-width: 1;
+}
+
+.root-pane:maximized {
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.select.PlaylistCardController"
+      prefHeight="40.0" prefWidth="470.0"
+      spacing="10" alignment="CENTER_LEFT"
+      stylesheets="@PlaylistCardStyle.css"
+      styleClass="playlist-card">
+    <VBox alignment="CENTER_LEFT" spacing="5" prefWidth="300" prefHeight="55">
+        <HBox.margin>
+            <Insets left="5"/>
+        </HBox.margin>
+        <Label fx:id="playlistName" text="Playlist Name" styleClass="title"/>
+        <Label fx:id="dateCreated" text="Date" styleClass="timestamp"/>
+    </VBox>
+    <Region HBox.hgrow="ALWAYS"/>
+    <MFXButton fx:id="playBtn" prefWidth="70" prefHeight="30" text="PLAY" styleClass="play-button" onAction="#handlePlayButton">
+        <HBox.margin>
+            <Insets right="5"/>
+        </HBox.margin>
+    </MFXButton>
+</HBox>

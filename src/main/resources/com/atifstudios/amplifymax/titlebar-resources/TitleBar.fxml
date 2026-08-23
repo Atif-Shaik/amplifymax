@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<HBox fx:id="titleBarPane" alignment="CENTER_LEFT" onMouseDragged="#handleMouseDragged"
+      onMousePressed="#handleMousePressed" prefHeight="35.0" styleClass="custom-title-bar" stylesheets="@TitleBar.css"
+      xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.atifstudios.amplifymax.titlebar.TitleBarController">
+
+    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+        <HBox.margin>
+            <Insets left="10.0"/>
+        </HBox.margin>
+        <Image url="@../../../../assets/logo.png"/>
+    </ImageView>
+    <Label prefHeight="19.0" prefWidth="78.0" text="AmplifyMax" textFill="WHITE">
+        <HBox.margin>
+            <Insets left="10.0"/>
+        </HBox.margin>
+        <font>
+            <Font size="13.0"/>
+        </font>
+    </Label>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button focusTraversable="false" onAction="#handleMinimizeButton" prefHeight="35.0" prefWidth="35.0" styleClass="minimize-maximized-button">
+        <graphic>
+            <FontIcon iconColor="#ffffff" iconLiteral="fth-minus" iconSize="18"/>
+        </graphic>
+    </Button>
+    <Button fx:id="maximizeBtn" focusTraversable="false" onAction="#handleMaximize" prefHeight="35.0" prefWidth="35.0" styleClass="minimize-maximized-button">
+        <graphic>
+            <FontIcon iconColor="#ffffff" iconLiteral="far-window-maximize" iconSize="12"/>
+        </graphic>
+    </Button>
+    <Button fx:id="closeBtn" focusTraversable="false" onAction="#handleCloseButton" prefHeight="35.0" prefWidth="35.0" styleClass="close-button">
+        <graphic>
+            <FontIcon iconColor="#ffffff" iconLiteral="fth-x" iconSize="18"/>
+        </graphic>
+    </Button>
+</HBox>

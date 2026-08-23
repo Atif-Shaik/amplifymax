@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.manage.EditController"
+      prefHeight="145.0" prefWidth="400.0"
+      stylesheets="@EditStyle.css" alignment="TOP_CENTER" spacing="10">
+
+    <Label styleClass="title" text="Rename Playlist"/>
+    <MFXTextField fx:id="playlistNameField" promptText="Enter new playlist name" floatingText="Playlist Name" prefHeight="40" prefWidth="355"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <VBox.margin>
+            <Insets top="5"/>
+        </VBox.margin>
+        <MFXButton text="RENAME" prefWidth="70" prefHeight="30" styleClass="rename-button" onAction="#handleRenameButton"/>
+        <MFXButton text="CANCEL" prefWidth="70" prefHeight="30" styleClass="cancel-button" onAction="#handleCancelButton">
+            <HBox.margin>
+                <Insets right="20"/>
+            </HBox.margin>
+        </MFXButton>
+    </HBox>
+</VBox>

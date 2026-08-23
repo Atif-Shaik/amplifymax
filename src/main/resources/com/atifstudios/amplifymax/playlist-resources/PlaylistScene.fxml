@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.*?>
+<BorderPane fx:id="playlistPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="515.0" prefWidth="750.0" styleClass="custom-pane" stylesheets="@PlaylistStyle.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.atifstudios.amplifymax.playlist.PlaylistController">
+   <bottom>
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="750.0" spacing="7.0"
+            styleClass="media-background-pane">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0"/>
+         </BorderPane.margin>
+         <ImageView fx:id="banner" fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+            <HBox.margin>
+               <Insets left="10.0"/>
+            </HBox.margin>
+            <Image url="@../../../../assets/banner.png"/>
+         </ImageView>
+         <VBox alignment="CENTER_LEFT" prefWidth="100.0" HBox.hgrow="ALWAYS">
+            <Label fx:id="titleLabel" styleClass="title-label" text="Label"/>
+            <Label fx:id="artistLabel" styleClass="artist-label" text="Label"/>
+         </VBox>
+         <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+            <Button focusTraversable="false" onAction="#handleBackwardButton" prefHeight="30.0" prefWidth="30.0"
+                    styleClass="round-button">
+               <graphic>
+                  <FontIcon iconColor="#020617" iconLiteral="fas-fast-backward" iconSize="15"/>
+               </graphic>
+            </Button>
+            <Button fx:id="playPauseBtn" focusTraversable="false" onAction="#handlePlayAndPauseButton"
+                    prefHeight="50.0" prefWidth="50.0" styleClass="round-button">
+               <graphic>
+                  <FontIcon iconColor="#020617" iconLiteral="ci-play-filled" iconSize="35"/>
+               </graphic>
+            </Button>
+            <Button focusTraversable="false" onAction="#handleForwardButton" prefHeight="30"
+                    prefWidth="30" styleClass="round-button">
+               <graphic>
+                  <FontIcon iconColor="#020617" iconLiteral="fas-fast-forward" iconSize="15"/>
+               </graphic>
+               <HBox.margin>
+                  <Insets/>
+               </HBox.margin>
+            </Button>
+         </HBox>
+      </HBox>
+   </bottom>
+   <left>
+      <VBox alignment="TOP_CENTER" prefHeight="415.0" prefWidth="209.0" spacing="20.0" styleClass="playlist-background-pane">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+         </BorderPane.margin>
+         <Button focusTraversable="false" alignment="BASELINE_LEFT" onAction="#handleHomeButton" prefWidth="189.0"
+                 styleClass="transparent-button" text="Home">
+            <VBox.margin>
+               <Insets top="20.0"/>
+            </VBox.margin>
+            <graphic>
+               <FontIcon iconColor="#ffffff" iconLiteral="mdi-home" iconSize="25"/>
+            </graphic>
+         </Button>
+         <Button focusTraversable="false" alignment="BASELINE_LEFT" onAction="#handleCreatePlaylistButton" prefWidth="189.0"
+                 styleClass="transparent-button" text="Create Playlist">
+            <graphic>
+               <FontIcon iconColor="#ffffff" iconLiteral="mdi-music-box" iconSize="25"/>
+            </graphic>
+         </Button>
+         <Button focusTraversable="false" alignment="BASELINE_LEFT" prefWidth="189.0" styleClass="transparent-button"
+                 text="Manage Playlist" onAction="#handleManagePlaylistButton">
+            <graphic>
+               <FontIcon iconColor="#ffffff" iconLiteral="mdi-library-music" iconSize="25"/>
+            </graphic>
+            <VBox.margin>
+               <Insets/>
+            </VBox.margin>
+         </Button>
+         <Region VBox.vgrow="ALWAYS"/>
+         <Button focusTraversable="false" alignment="BASELINE_LEFT" prefWidth="189.0" styleClass="transparent-button" text="Help &amp; Support" onAction="#handleHelpButton">
+            <graphic>
+               <FontIcon iconColor="#ffffff" iconLiteral="mdi-information" iconSize="25"/>
+            </graphic>
+            <VBox.margin>
+               <Insets bottom="10"/>
+            </VBox.margin>
+         </Button>
+      </VBox>
+   </left>
+   <center>
+      <VBox fx:id="playlistView" alignment="BOTTOM_CENTER" styleClass="playlist-view-pane">
+         <BorderPane.margin>
+            <Insets bottom="10.0" right="10.0" top="10.0"/>
+         </BorderPane.margin>
+         <HBox alignment="CENTER_LEFT" prefHeight="50.0" spacing="10.0" styleClass="playlist-selection-box">
+            <VBox.margin>
+               <Insets top="10.0" left="10.0" right="10.0"/>
+            </VBox.margin>
+            <HBox alignment="CENTER_LEFT" prefWidth="280">
+               <Label fx:id="playlistLabel" styleClass="playlist-label"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <MFXButton focusTraversable="false" fx:id="addSongInPlaylistBtn" text="" styleClass="select-playlist-button" prefHeight="35"
+                       prefWidth="35" onAction="#handleAddSongButton">
+               <graphic>
+                  <FontIcon iconColor="#ffffff" iconLiteral="bi-plus-square-fill" iconSize="20"/>
+               </graphic>
+            </MFXButton>
+            <MFXButton focusTraversable="false" text="Select Playlist" styleClass="select-playlist-button"
+                       prefHeight="35" prefWidth="110" onAction="#handleSelectPlaylistButton">
+               <HBox.margin>
+                  <Insets right="5.0"/>
+               </HBox.margin>
+            </MFXButton>
+         </HBox>
+         <Region VBox.vgrow="ALWAYS"/>
+         <ScrollPane fx:id="playlistScroll" fitToHeight="true" fitToWidth="true" styleClass="custom-scroll-pane"
+                     hbarPolicy="NEVER" vbarPolicy="NEVER">
+            <VBox.margin>
+               <Insets bottom="5.0" left="5.0" right="5.0"/>
+            </VBox.margin>
+            <FlowPane fx:id="playlistSelectionArea"/>
+         </ScrollPane>
+      </VBox>
+   </center>
+</BorderPane>

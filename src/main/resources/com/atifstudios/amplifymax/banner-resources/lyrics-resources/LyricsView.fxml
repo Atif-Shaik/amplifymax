@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.banner.lyrics.LyricsViewController"
+      prefHeight="470.0" prefWidth="500.0"
+      stylesheets="@LyricsViewStyle.css" spacing="5"
+      alignment="TOP_LEFT">
+    <HBox prefHeight="90" alignment="CENTER_LEFT" spacing="10">
+        <ImageView fx:id="banner" fitWidth="70" fitHeight="70">
+            <HBox.margin>
+                <Insets left="10"/>
+            </HBox.margin>
+        </ImageView>
+        <VBox>
+            <HBox.margin>
+                <Insets top="10" right="10"/>
+            </HBox.margin>
+            <Label fx:id="title" styleClass="title"/>
+            <Label fx:id="artist" styleClass="artist"/>
+            <HBox alignment="CENTER_LEFT">
+                <VBox.margin>
+                    <Insets top="5"/>
+                </VBox.margin>
+                <Label prefWidth="60" text="Lyrics File: " style="-fx-text-fill: blue"/>
+                <Label fx:id="file" prefWidth="345"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <ScrollPane styleClass="scroll-pane-style" prefHeight="320" vbarPolicy="NEVER" hbarPolicy="NEVER" fitToWidth="true">
+        <VBox.margin>
+            <Insets left="10" right="10"/>
+        </VBox.margin>
+        <VBox fx:id="content"/>
+    </ScrollPane>
+    <HBox prefHeight="50" alignment="CENTER_RIGHT">
+        <VBox.margin>
+            <Insets left="10" right="10"/>
+        </VBox.margin>
+        <MFXButton text="CLOSE" prefHeight="30" prefWidth="90" styleClass="close-button" onAction="#handleCloseButton"/>
+    </HBox>
+</VBox>

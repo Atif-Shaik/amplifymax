@@ -1,0 +1,35 @@
+@font-face {
+    font-family: "Poppins Bold";
+    src: url("../../../../fonts/Poppins-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../../../../fonts/Poppins-Regular.ttf");
+}
+
+.title {
+    -fx-font-family: "Poppins Bold";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.artist {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 12px;
+}
+
+.lyrics-file {
+    -fx-font-weight: bold;
+}
+
+.close-button {
+    -fx-background-color: blue;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.scroll-pane-style {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

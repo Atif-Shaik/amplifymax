@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.help.HelpCenterController"
+      prefHeight="460.0" prefWidth="600.0"
+      stylesheets="@HelpCenterStyle.css" spacing="10">
+    <ScrollPane styleClass="scroll-pane-style" prefHeight="430.0" fitToWidth="true" vbarPolicy="NEVER" hbarPolicy="NEVER">
+        <VBox fx:id="content">
+            <VBox alignment="CENTER">
+                <ImageView pickOnBounds="true" preserveRatio="true" fitHeight="60" fitWidth="60">
+                    <Image url="@../../../../../assets/logo.png"/>
+                </ImageView>
+                <Label text="How can we help you?" styleClass="title"/>
+                <HBox fx:id="textFieldBox" styleClass="search-box" prefHeight="50" alignment="CENTER_LEFT">
+                    <VBox.margin>
+                        <Insets top="10" left="50" right="50"/>
+                    </VBox.margin>
+                    <MFXButton styleClass="search-button" text="" minWidth="30" minHeight="30" prefWidth="30" prefHeight="30" onAction="#handleSearchButton">
+                        <graphic>
+                            <FontIcon iconLiteral="mdi-magnify" iconSize="20"/>
+                        </graphic>
+                    </MFXButton>
+                    <MFXTextField fx:id="searchField" styleClass="search-field" promptText="Describe your issue" minHeight="30" prefHeight="40" minWidth="30" prefWidth="430" onKeyPressed="#handleEnterButtonClick"/>
+                </HBox>
+            </VBox>
+
+            <VBox>
+                <VBox.margin>
+                    <Insets top="20" left="10" right="10"/>
+                </VBox.margin>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox.margin>
+                        <Insets bottom="10"/>
+                    </VBox.margin>
+                    <FontIcon iconColor="#001a66" iconLiteral="fab-itunes-note" iconSize="35"/>
+                    <Label styleClass="sub-title" text="AmplifyMax – Help Guide"/>
+                </HBox>
+                <Label styleClass="sub-title" text="Overview"/>
+                <Label styleClass="followup-text" wrapText="true" text="AmplifyMax is a high-performance offline music player built for simplicity. Easily organize your music library, curate custom playlists, and take control of your listening experience with core features like shuffle, loop, a built-in sleep timer, and synchronized lyrics."/>
+            </VBox>
+
+            <VBox>
+                <VBox.margin>
+                    <Insets top="30" right="10" left="10"/>
+                </VBox.margin>
+                <Label styleClass="sub-title" text="Support &amp; Feedback"/>
+                <Label styleClass="followup-text" wrapText="true" text="Have a question or running into an issue? We are here to support you! Reach out to our team anytime to get help or share your valuable feedback."/>
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="email-label" text="Need help? Email us at "/>
+                    <Hyperlink styleClass="email" text="assist.atifstudios@gmail.com" onAction="#handleEmailLink">
+                        <HBox.margin>
+                            <Insets left="-5"/>
+                        </HBox.margin>
+                    </Hyperlink>
+                </HBox>
+
+                <Label styleClass="socials-label" text="Find Us on Social Media">
+                    <VBox.margin>
+                        <Insets top="10"/>
+                    </VBox.margin>
+                </Label>
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <VBox.margin>
+                        <Insets top="5"/>
+                    </VBox.margin>
+                    <FontIcon styleClass="socials" onMouseClicked="#linkedIn" iconColor="#001a66" iconLiteral="fab-linkedin" iconSize="30"/>
+                    <FontIcon styleClass="socials" onMouseClicked="#instagram" iconColor="#001a66" iconLiteral="fab-instagram-square" iconSize="30"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

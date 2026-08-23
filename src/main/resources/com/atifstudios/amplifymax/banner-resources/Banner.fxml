@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox fx:id="bannerPane" alignment="CENTER_LEFT" styleClass="custom-pane" stylesheets="@BannerStyle.css"
+      xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.atifstudios.amplifymax.banner.BannerViewController">
+    <ImageView fx:id="banner" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
+        <HBox.margin>
+            <Insets left="30.0"/>
+        </HBox.margin>
+        <Image url="@../../../../assets/banner.png"/>
+    </ImageView>
+    <VBox prefHeight="307.0" prefWidth="355.0" HBox.hgrow="ALWAYS">
+        <HBox.margin>
+            <Insets left="10.0"/>
+        </HBox.margin>
+        <Region prefHeight="40"/>
+        <Label fx:id="titleLabel" styleClass="title-label" text="(Song Title)" textFill="WHITE" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+                <Insets right="10.0"/>
+            </VBox.margin>
+        </Label>
+        <Label fx:id="artistLabel" styleClass="subtitle" text="Artist Name" textFill="WHITE" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+                <Insets right="10.0"/>
+            </VBox.margin>
+        </Label>
+        <Label fx:id="lyricsLabel" alignment="TOP_LEFT" wrapText="true" textFill="WHITE" VBox.vgrow="ALWAYS" styleClass="lyrics-label">
+            <VBox.margin>
+                <Insets right="10.0" top="30.0"/>
+            </VBox.margin>
+        </Label>
+    </VBox>
+    <VBox alignment="CENTER" prefHeight="295.0" prefWidth="58.0" spacing="20.0" HBox.hgrow="NEVER">
+        <HBox.margin>
+            <Insets right="30.0"/>
+        </HBox.margin>
+        <MFXButton focusTraversable="false" text="" prefHeight="35.0" prefWidth="35.0"
+                styleClass="custom-button" onAction="#handleFolderButton">
+            <graphic>
+                <FontIcon iconColor="#ffffff" iconLiteral="fas-folder-open" iconSize="18"/>
+            </graphic>
+        </MFXButton>
+        <MFXButton focusTraversable="false" text="" prefHeight="35.0" prefWidth="35.0" styleClass="custom-button" onAction="#handlePlaylistButton">
+            <graphic>
+                <FontIcon iconColor="#ffffff" iconLiteral="bi-music-note-list" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+        <MFXButton fx:id="lyricsButton" focusTraversable="false" text="" prefHeight="35.0" prefWidth="35.0" styleClass="custom-button" onAction="#handleLyricsButton">
+            <graphic>
+                <FontIcon iconColor="#ffffff" iconLiteral="bi-music-note-beamed" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+        <MFXButton fx:id="likeButton" focusTraversable="false" text="" prefHeight="35.0" prefWidth="35.0" styleClass="custom-button" onAction="#handleLikeButton">
+            <graphic>
+                <FontIcon iconColor="#ffffff" iconLiteral="bi-star" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+    </VBox>
+</HBox>

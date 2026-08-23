@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.manage.DeleteController"
+      prefHeight="140.0" prefWidth="410.0"
+      stylesheets="@DeleteStyle.css" spacing="10">
+    <ImageView preserveRatio="true" fitWidth="60" fitHeight="60">
+        <Image url="@../../../../../assets/question.png"/>
+        <HBox.margin>
+            <Insets top="15" left="20"/>
+        </HBox.margin>
+    </ImageView>
+    <VBox spacing="5">
+        <Label wrapText="true" text="Are you sure you want to delete this playlist?" styleClass="title">
+            <VBox.margin>
+                <Insets top="15" right="10"/>
+            </VBox.margin>
+        </Label>
+        <Label text="This action cannot be undone." styleClass="subtitle"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+            <MFXButton text="DELETE" prefWidth="70" prefHeight="30" styleClass="delete-button" onAction="#handleDeleteButton"/>
+            <MFXButton text="CANCEL" prefWidth="70" prefHeight="30" styleClass="cancel-button" onAction="#handleCancelButton">
+                <HBox.margin>
+                    <Insets right="10"/>
+                </HBox.margin>
+            </MFXButton>
+        </HBox>
+    </VBox>
+</HBox>

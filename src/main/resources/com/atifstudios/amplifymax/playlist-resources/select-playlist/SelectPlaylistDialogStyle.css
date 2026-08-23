@@ -1,0 +1,9 @@
+.playlist-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.scroll-pane-style {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

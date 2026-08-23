@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to create a playlist"/>
+    <HBox spacing="10" alignment="TOP_RIGHT">
+        <Label styleClass="followup-text" wrapText="true" text="Click the Create Playlist button to open the creation popup. Enter your desired playlist name in the text field, and then click Create button to finish."/>
+        <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
+            <Image url="@../../../../../../assets/screenshots/create_playlist.png"/>
+            <HBox.margin>
+                <Insets top="5"/>
+            </HBox.margin>
+        </ImageView>
+    </HBox>
+</VBox>

@@ -1,0 +1,19 @@
+.add-button {
+    -fx-background-color: transparent;
+    -fx-border-style: dashed;
+    -fx-text-fill: grey;
+    -fx-border-color: grey;
+    -fx-font-style: italic;
+}
+
+.custom-change-button {
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: blue;
+}
+
+.custom-close-button {
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: red;
+}

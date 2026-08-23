@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.banner.lyrics.LyricsMenuController"
+      prefHeight="100.0" prefWidth="140.0"
+      stylesheets="@LyricsMenuStyle.css" alignment="CENTER">
+    <MFXButton alignment="CENTER_LEFT" text="View Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleViewButton">
+        <graphic>
+            <FontIcon iconLiteral="mdi-eye" iconSize="20"/>
+        </graphic>
+        <VBox.margin>
+            <Insets right="5" left="5" top="5"/>
+        </VBox.margin>
+    </MFXButton>
+    <MFXButton alignment="CENTER_LEFT" text="Replace Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleReplaceButton">
+        <graphic>
+            <FontIcon iconLiteral="mdi-reload" iconSize="20"/>
+        </graphic>
+        <VBox.margin>
+            <Insets right="5" left="5"/>
+        </VBox.margin>
+    </MFXButton>
+    <MFXButton alignment="CENTER_LEFT" text="Delete Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleDeleteButton">
+        <graphic>
+            <FontIcon iconLiteral="mdi-delete-forever" iconSize="20"/>
+        </graphic>
+        <VBox.margin>
+            <Insets bottom="5" right="5" left="5"/>
+        </VBox.margin>
+    </MFXButton>
+</VBox>

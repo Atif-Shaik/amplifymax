@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to edit song details"/>
+    <Label styleClass="followup-text" wrapText="true" text="Click the Three-Dot button on any music card to open its context menu, then select the Edit Metadata button. From there, you can update audio tag details such as the Album Art, Title, Artist, and Album Name."/>
+    <Label/>
+    <Label styleClass="followup-text" wrapText="true" text="Note: Additional metadata fields may be supported in future software updates."/>
+</VBox>

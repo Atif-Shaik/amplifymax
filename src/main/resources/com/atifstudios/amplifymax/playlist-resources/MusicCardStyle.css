@@ -1,0 +1,23 @@
+.title {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-style: italic;
+    -fx-font-weight: bold;
+}
+
+.artist {
+    -fx-font-size: 12px;
+    -fx-text-fill: white;
+}
+
+.music-card {
+    -fx-background-color: #0F172A;
+}
+
+.music-card-selected {
+    -fx-background-color: #ebfafa20;
+}
+
+.three-dot-button {
+    -fx-background-color: transparent;
+}

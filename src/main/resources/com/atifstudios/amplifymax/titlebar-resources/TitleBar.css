@@ -1,0 +1,35 @@
+.custom-title-bar {
+    -fx-background-color: linear-gradient(to right, #0F172A, #020617);
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+}
+
+.custom-title-bar:maximizedTitleBar {
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+.close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 10 0 0;
+    -fx-border-radius: 0 10 0 0;
+}
+
+.close-button:maximizedButton {
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+.close-button:hover {
+    -fx-background-color: #b30000;
+}
+
+.minimize-maximized-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+.minimize-maximized-button:hover {
+    -fx-background-color: #bfbfbf;
+}

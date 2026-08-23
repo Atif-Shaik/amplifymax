@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.ImageView?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.edit.EditMetadataDialogController"
+      prefHeight="450.0" prefWidth="420.0"
+      stylesheets="@EditMetadataDialogStyle.css"
+      spacing="10" alignment="TOP_CENTER">
+    <ImageView fx:id="banner" preserveRatio="true" fitHeight="170" fitWidth="170"/>
+    <MFXButton text="Change Album Art" prefHeight="26" prefWidth="141" styleClass="add-button" onAction="#handleAlbumArtButton"/>
+    <MFXTextField fx:id="titleField" prefWidth="390" prefHeight="40" floatingText="Title"/>
+    <MFXTextField fx:id="artistField" prefWidth="390" prefHeight="40" floatingText="Artist Name"/>
+    <MFXTextField fx:id="albumField" prefWidth="390" prefHeight="40" floatingText="Album Name"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10" prefHeight="50">
+        <MFXButton text="CHANGE" prefHeight="30" prefWidth="90" styleClass="custom-change-button" onAction="#handleSaveButton"/>
+        <MFXButton text="CLOSE" prefHeight="30" prefWidth="90" styleClass="custom-close-button" onAction="#handleCancelButton">
+            <HBox.margin>
+                <Insets right="15"/>
+            </HBox.margin>
+        </MFXButton>
+    </HBox>
+</VBox>

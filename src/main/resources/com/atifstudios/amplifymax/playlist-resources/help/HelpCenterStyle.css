@@ -1,0 +1,72 @@
+.title {
+    -fx-font-size: 34px;
+    -fx-text-fill: #001a66;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+.scroll-pane-style {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.close-button {
+    -fx-background-color: blue;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.search-button {
+    -fx-padding: 0;
+}
+
+.search-box {
+    -fx-background-color: #ffffff;
+    -fx-padding: 10px;
+    -fx-border-radius: 50px;
+    -fx-background-radius: 50px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.sub-title {
+    -fx-text-fill: #001a66;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.followup-text {
+    -fx-font-size: 16px;
+}
+
+.search-item {
+    -fx-font-size: 14px;
+}
+
+.email {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+.email-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-text-fill: #001a66;
+}
+
+.socials-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #001a66;
+}
+
+.socials {
+    -fx-cursor: hand;
+}

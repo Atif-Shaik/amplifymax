@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to view, replace or delete lyrics"/>
+    <HBox spacing="10" alignment="TOP_RIGHT">
+        <Label styleClass="followup-text" wrapText="true" text="Once a lyrics file is added, click the Music Note icon again to open the lyrics management popup. From this menu, you can easily view, replace, or delete the lyrics attached to the song using the corresponding buttons."/>
+        <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
+            <Image url="@../../../../../../assets/screenshots/lyrics_menu.png"/>
+            <HBox.margin>
+                <Insets top="5"/>
+            </HBox.margin>
+        </ImageView>
+    </HBox>
+</VBox>

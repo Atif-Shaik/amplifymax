@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.banner.lyrics.DeleteLyricsController"
+      prefHeight="115.0" prefWidth="360.0"
+      stylesheets="@DeleteLyricsDialogStyle.css" spacing="10">
+    <ImageView preserveRatio="true" fitWidth="60" fitHeight="60">
+        <Image url="@../../../../../assets/question.png"/>
+        <HBox.margin>
+            <Insets top="15" left="20"/>
+        </HBox.margin>
+    </ImageView>
+    <VBox spacing="5">
+        <Label wrapText="true" text="Delete the lyrics file for this song?" styleClass="title">
+            <VBox.margin>
+                <Insets top="15" right="10"/>
+            </VBox.margin>
+        </Label>
+        <Label text="This action cannot be undone." styleClass="subtitle"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+            <MFXButton text="DELETE" prefWidth="70" prefHeight="30" styleClass="delete-button" onAction="#handleDeleteButton"/>
+            <MFXButton text="CANCEL" prefWidth="70" prefHeight="30" styleClass="cancel-button" onAction="#handleCancelButton">
+                <HBox.margin>
+                    <Insets right="10"/>
+                </HBox.margin>
+            </MFXButton>
+        </HBox>
+    </VBox>
+</HBox>

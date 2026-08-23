@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<HBox fx:id="playlistManageCard" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.manage.PlaylistManageCardController"
+      prefHeight="40.0" alignment="CENTER_LEFT" spacing="10"
+      stylesheets="@PlaylistManageCardStyle.css" styleClass="playlist-card">
+    <Label fx:id="playlistName" text="Playlist Name" styleClass="playlist-name"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <MFXButton fx:id="rename" text="" prefHeight="30" prefWidth="30" onAction="#handleEditButton">
+        <graphic>
+            <FontIcon iconLiteral="mdi-rename-box" iconSize="20"/>
+        </graphic>
+    </MFXButton>
+    <MFXButton fx:id="delete" text="" prefHeight="30" prefWidth="30" onAction="#handleDeleteButton">
+        <graphic>
+            <FontIcon iconLiteral="mdi-delete" iconSize="20"/>
+        </graphic>
+    </MFXButton>
+</HBox>

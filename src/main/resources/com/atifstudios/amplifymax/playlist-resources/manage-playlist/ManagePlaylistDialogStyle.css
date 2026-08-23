@@ -1,0 +1,15 @@
+.manage-playlist-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.scroll-pane-style {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.custom-button {
+    -fx-background-color: blue;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

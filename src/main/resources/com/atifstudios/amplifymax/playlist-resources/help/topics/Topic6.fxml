@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to add lyrics"/>
+    <HBox spacing="10" alignment="TOP_RIGHT">
+        <Label styleClass="followup-text" wrapText="true" text="Click the Music Note icon and choose a lyrics file (.lrc) from your device. AmplifyMax will automatically synchronize each text line with the song's timestamp to display the lyrics in real time. Lyrics can only be added to songs that are currently in a playlist."/>
+        <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
+            <Image url="@../../../../../../assets/screenshots/music_note.png"/>
+            <HBox.margin>
+                <Insets top="5"/>
+            </HBox.margin>
+        </ImageView>
+    </HBox>
+</VBox>

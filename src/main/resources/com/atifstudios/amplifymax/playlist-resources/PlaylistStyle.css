@@ -1,0 +1,136 @@
+@font-face {
+    font-family: "Poppins Bold";
+    src: url("../../../../fonts/Poppins-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../../../../fonts/Poppins-Regular.ttf");
+}
+
+.custom-pane {
+    -fx-background-color: transparent;
+}
+
+.playlist-background-pane {
+    -fx-background-color: linear-gradient(to left, #0F172A, #020617);
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+    -fx-border-color: #444444;
+}
+
+.playlist-view-pane {
+    -fx-background-color: linear-gradient(to left, #020617, #0F172A);
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+    -fx-border-color: #444444;
+}
+
+.media-background-pane {
+    -fx-background-color: linear-gradient(to left, #0F172A, #020617);
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-radius: 0 0 10 10;
+    -fx-border-color: #444444;
+}
+
+.custom-button {
+    -fx-background-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Poppins";
+}
+
+.transparent-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 3 3 3 3;
+    -fx-border-radius: 3 3 3 3;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.transparent-button:hover {
+    -fx-background-color: #ebfafa20;
+}
+
+.transparent-button:pressed {
+    -fx-background-color: #ccffff40;
+}
+
+.custom-scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.custom-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.custom-scroll-pane > .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.custom-scroll-pane > .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.custom-scroll-pane > .scroll-bar:vertical .thumb {
+    -fx-background-color: #444444;
+}
+
+.custom-scroll-pane > .scroll-bar .increment-arrow,
+.custom-scroll-pane > .scroll-bar .decrement-arrow {
+    -fx-background-color: #000000;
+}
+
+.title-label {
+    -fx-font-family: "Poppins Bold";
+    -fx-font-size: 18px;
+    -fx-text-fill: #ffffff;
+}
+
+.artist-label {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 12px;
+    -fx-text-fill: #ffffff;
+}
+
+.playlist-label {
+    -fx-font-family: "Poppins Bold";
+    -fx-font-size: 14px;
+    -fx-text-fill: grey;
+}
+
+.select-playlist-button {
+    -fx-background-color: #0F172A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
+}
+
+.round-button {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+}
+
+.round-button:pressed {
+    -fx-background-color: #ffffe6;
+}
+
+.music-card {
+    -fx-background-color: #0F172A;
+}
+
+.music-card-selected {
+    -fx-background-color: #ebfafa20;
+}
+
+.playlist-selection-box {
+    -fx-background-color: #0F172A;
+}
+
+.playlist-label {
+    -fx-font-style: italic;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to rename or delete a playlist"/>
+    <HBox spacing="10" alignment="TOP_RIGHT">
+        <Label styleClass="followup-text" wrapText="true" text="Click the Manage Playlist button to open the management window, where all of your playlist cards will be displayed. Scroll up or down to browse your collections, then click the Rename icon to change a playlist's name or the Delete icon to remove it."/>
+        <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
+            <Image url="@../../../../../../assets/screenshots/manage_playlist.png"/>
+            <HBox.margin>
+                <Insets top="5"/>
+            </HBox.margin>
+        </ImageView>
+    </HBox>
+</VBox>

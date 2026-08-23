@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<VBox xmlns="http://javafx.com/javafx"
+      stylesheets="@../HelpCenterStyle.css">
+    <VBox.margin>
+        <Insets top="20" right="10" left="10"/>
+    </VBox.margin>
+    <Label styleClass="sub-title" text="How to delete a song"/>
+    <Label styleClass="followup-text" wrapText="true" text="Click the Three-Dot button on any music card to open its context menu, then select the Delete Song button. This action will automatically remove the track from all playlists and permanently delete the audio file from the app's local storage."/>
+</VBox>

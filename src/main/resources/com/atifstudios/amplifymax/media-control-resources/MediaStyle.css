@@ -1,0 +1,28 @@
+.round-button {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+}
+
+.round-button:pressed {
+    -fx-background-color: #ffffe6;
+    -fx-border-color: #ffffe6;
+}
+
+.transparent-button {
+    -fx-background-color: transparent;
+}
+
+.transparent-button:hover {
+    -fx-background-color: #ebfafa20;
+}
+
+.transparent-button:pressed {
+    -fx-background-color: #ccffff40;
+}
+
+.jfx-slider {
+    -jfx-default-thumb: #00b38f;
+}
+.jfx-slider .thumb {
+    -fx-background-color: #00b38f;
+}

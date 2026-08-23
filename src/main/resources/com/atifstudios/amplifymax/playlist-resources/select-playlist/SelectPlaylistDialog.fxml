@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.atifstudios.amplifymax.playlist.select.SelectPlaylistDialogController"
+      prefHeight="350.0" prefWidth="510.0"
+      stylesheets="@SelectPlaylistDialogStyle.css"
+      alignment="TOP_CENTER" spacing="23">
+    <Label text="Music Library" styleClass="playlist-label"/>
+    <ScrollPane fx:id="playlistScrollPane" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="NEVER" styleClass="scroll-pane-style" prefWidth="490" prefHeight="300">
+        <VBox.margin>
+            <Insets left="10" right="10" bottom="10"/>
+        </VBox.margin>
+        <VBox fx:id="playlistContent" alignment="TOP_CENTER" spacing="10"/>
+    </ScrollPane>
+</VBox>

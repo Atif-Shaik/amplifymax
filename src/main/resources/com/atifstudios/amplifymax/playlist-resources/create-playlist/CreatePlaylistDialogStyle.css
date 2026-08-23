@@ -1,0 +1,18 @@
+.create-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.custom-create-button {
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: blue;
+}
+
+.custom-cancel-button {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: red;
+}
+

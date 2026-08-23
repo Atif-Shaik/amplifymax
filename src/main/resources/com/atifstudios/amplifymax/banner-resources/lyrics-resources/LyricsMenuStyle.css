@@ -1,0 +1,12 @@
+.lyrics-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+.lyrics-button:hover {
+    -fx-background-color: #8080ff;
+    -fx-text-fill: white;
+}

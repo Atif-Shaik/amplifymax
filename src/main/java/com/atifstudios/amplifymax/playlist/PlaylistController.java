@@ -89,7 +89,6 @@ public class PlaylistController {
         Playlist = new SimpleStringProperty("Select a playlist to begin");
         playlistLabel.textProperty().bind(Playlist);
 
-
         play = new FontIcon("ci-play-filled");
         play.setIconSize(35);
         play.setIconColor(Color.web("#020617"));
@@ -648,11 +647,6 @@ public class PlaylistController {
         mediaController.setPlayIconToPlayPauseButton();
         mediaController.setMusicLoaded(false);
         mediaController.setPlaying(false);
-
-        for (int i = 0; i < 12; i++) {
-            VBox dummyCard = createDummyCards();
-            playlistSelectionArea.getChildren().add(dummyCard);
-        } // loop ends
     } // method ends
 
     public void setPlayIconToPlayPauseButton() {
@@ -673,6 +667,10 @@ public class PlaylistController {
 
         playlistSelectionArea.getChildren().clear();
         resetToDefault();
+        for (int i = 0; i < 12; i++) {
+            VBox dummyCard = createDummyCards();
+            playlistSelectionArea.getChildren().add(dummyCard);
+        } // loop ends
     } // method ends
 
     public void addOrRemoveLikedMusicCardViaLikedButton() {

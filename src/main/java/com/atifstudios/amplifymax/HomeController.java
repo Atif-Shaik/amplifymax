@@ -11,6 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 public class HomeController {
@@ -66,4 +67,9 @@ public class HomeController {
         bannerViewController.setMainStage(mainStage);
         mediaController.setMainStage(mainStage);
     } // end
+
+    public void cliMusicLoader(File audioFile) {
+        mediaController.loadMusicFromCLI(audioFile);
+    } // ends
+
 } // class ends

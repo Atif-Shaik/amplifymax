@@ -26,7 +26,7 @@ public interface Minimize {
         pt.play();
     } // method ends
 
-    static ParallelTransition getParallelTransition(Stage mainStage) {
+    private static ParallelTransition getParallelTransition(Stage mainStage) {
         ScaleTransition scale = new ScaleTransition(Duration.millis(200), mainStage.getScene().getRoot());
         scale.setToX(0.6);
         scale.setToY(0.6);

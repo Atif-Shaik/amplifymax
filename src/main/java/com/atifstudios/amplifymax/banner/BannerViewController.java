@@ -156,6 +156,10 @@ public class BannerViewController {
         return lyrics;
     } // end
 
+    public void setSongFile(File songFile) {
+        this.songFile = songFile;
+    } // end
+
     @FXML
     public void handleFolderButton() {
         File selectedFile = folderOpener.showOpenDialog(mainStage);
@@ -166,21 +170,7 @@ public class BannerViewController {
             isSongLoadedViaOpenFolder = true;
             songFile = selectedFile;
 
-            String userHome = System.getProperty("user.home");
-            File appDataDir = new File(userHome, "AppData/Local/AtifStudios/AmplifyMax/Music");
-            newSongFile = new File(appDataDir, selectedFile.getName());
-
-            song = PlaylistRepository.getSong(newSongFile.toString());
-
-            if (song != null) {
-                checkIfSongInLikedSongs();
-                checkLyrics();
-            } else {
-                isLyricsHas = false;
-                likeButton.setGraphic(unlike);
-                isLiked = false;
-            }
-
+            lookForSongAndLoadIt(selectedFile);
             Lyrics.set(""); // clear lyrics text
         } // if ends
 
@@ -508,5 +498,22 @@ public class BannerViewController {
         likeButton.setGraphic(unlike);
         isLiked = false;
     } // end
+
+    public void lookForSongAndLoadIt(File audioFile) {
+        String userHome = System.getProperty("user.home");
+        File appDataDir = new File(userHome, "AppData/Local/AtifStudios/AmplifyMax/Music");
+        newSongFile = new File(appDataDir, audioFile.getName());
+
+        song = PlaylistRepository.getSong(newSongFile.toString());
+
+        if (song != null) {
+            checkIfSongInLikedSongs();
+            checkLyrics();
+        } else {
+            isLyricsHas = false;
+            likeButton.setGraphic(unlike);
+            isLiked = false;
+        }
+    } // method ends
 
 } // class ends

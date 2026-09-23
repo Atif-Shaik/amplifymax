@@ -32,6 +32,7 @@ import org.controlsfx.control.Notifications;
 import org.controlsfx.control.PopOver;
 import org.kordamp.ikonli.javafx.FontIcon;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -206,6 +207,14 @@ public class MediaController {
     public void loadMusicFromOpenFolderButton(String filePath) {
         isMusicLoaded = true; // set to true
         loadMusic(filePath);
+    } // end
+
+    public void loadMusicFromCLI(File audioFile) {
+        bannerViewController.setSongLoadedViaOpenFolder(true);
+        isMusicLoaded = true; // set to true
+        loadMusic(audioFile.toString());
+        bannerViewController.setSongFile(audioFile);
+        bannerViewController.lookForSongAndLoadIt(audioFile);
     } // end
 
     public void setTimerIconColor(String colorCode) {
@@ -397,9 +406,9 @@ public class MediaController {
         } // end
     } // method ends
 
-    public void loadMusic(String uriFilePath) {
+    public void loadMusic(String filePath) {
         if (isMusicLoaded && mediaLoader.mediaPlayer != null) mediaLoader.mediaPlayer.dispose(); // dispose last song
-        mediaLoader.loadMusic(uriFilePath); // loading new song
+        mediaLoader.loadMusic(filePath); // loading new song
         updateBannerView(); // load metadata on Banner View
         updatePlaylistView(); // load metadata on Playlist View
         setSliderAndLabelProperties();

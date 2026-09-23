@@ -5,7 +5,6 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
@@ -24,8 +23,8 @@ public class TitleBarController {
 
     private Stage mainStage;
     private BorderPane homePane;
-    private DoubleProperty xOffset = new SimpleDoubleProperty();
-    private DoubleProperty yOffset = new SimpleDoubleProperty();
+    private final DoubleProperty xOffset = new SimpleDoubleProperty();
+    private final DoubleProperty yOffset = new SimpleDoubleProperty();
 
     private boolean isMaximized = false;
     private double prevX;

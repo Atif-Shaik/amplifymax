@@ -14,8 +14,10 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 import java.util.Objects;
 import java.util.logging.LogManager;
 
@@ -56,6 +58,18 @@ public class Main extends Application {
 
         titleBarController.setStage(stage);
         homeController.setMainStage(stage);
+
+        // Check command-line arguments
+        List<String> rawArgs = getParameters().getRaw();
+        if (!rawArgs.isEmpty()) {
+            String filePath = rawArgs.getFirst();
+            File musicFile = new File(filePath);
+
+            if (musicFile.exists() && musicFile.isFile()) {
+                homeController.cliMusicLoader(musicFile);
+            }
+        } // if ends
+
     } // method ends
 
     public static void main(String[] args) {
@@ -64,6 +78,6 @@ public class Main extends Application {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        launch();
+        launch(args);
     }
 } // class ends

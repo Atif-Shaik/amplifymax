@@ -1,5 +1,6 @@
 package com.atifstudios.amplifymax.titlebar;
 
+import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.css.PseudoClass;
@@ -38,12 +39,7 @@ public class TitleBarController {
 
     public void setStage(Stage mainStage) {
         this.mainStage = mainStage;
-
-        // store the stage size
-        prevX = mainStage.getX();
-        prevY = mainStage.getY();
-        prevWidth = mainStage.getWidth();
-        prevHeight = mainStage.getHeight();
+        storeStageSize();
     } // method ends
 
     public void setHomePane(BorderPane homePane) {
@@ -106,6 +102,16 @@ public class TitleBarController {
             mainStage.setWidth(prevWidth);
             mainStage.setHeight(prevHeight);
         }
+    } // method ends
+
+    private void storeStageSize() {
+        // store the stage size
+        Platform.runLater(() -> {
+            prevX = mainStage.getX();
+            prevY = mainStage.getY();
+            prevWidth = mainStage.getWidth();
+            prevHeight = mainStage.getHeight();
+        });
     } // method ends
 
 } // class ends

@@ -213,6 +213,7 @@ public class MediaController {
         bannerViewController.setSongLoadedViaOpenFolder(true);
         isMusicLoaded = true; // set to true
         loadMusic(audioFile.toString());
+        bannerViewController.changeArtisLabelStyle();
         bannerViewController.setSongFile(audioFile);
         bannerViewController.lookForSongAndLoadIt(audioFile);
     } // end

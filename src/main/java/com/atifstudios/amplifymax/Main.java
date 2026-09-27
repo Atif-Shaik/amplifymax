@@ -1,11 +1,11 @@
 package com.atifstudios.amplifymax;
 
 import com.atifstudios.amplifymax.database.DatabaseManager;
-import com.atifstudios.amplifymax.titlebar.TitleBarController;
 import io.github.palexdev.materialfx.theming.JavaFXThemes;
 import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
 import io.github.palexdev.materialfx.theming.UserAgentBuilder;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -22,8 +22,6 @@ import java.util.Objects;
 import java.util.logging.LogManager;
 
 public class Main extends Application {
-    protected HomeController homeController;
-    protected TitleBarController titleBarController;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -43,8 +41,7 @@ public class Main extends Application {
         Parent root = fxmlLoader.load();
 
         // Get controllers
-        homeController = fxmlLoader.getController();
-        titleBarController = homeController.getTitleBarController();
+        HomeController homeController = fxmlLoader.getController();
 
         Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
         stage.getIcons().add(icon);
@@ -54,10 +51,9 @@ public class Main extends Application {
         scene.setFill(Color.TRANSPARENT);
         stage.initStyle(StageStyle.TRANSPARENT);
         stage.setScene(scene);
-        stage.show();
 
-        titleBarController.setStage(stage);
         homeController.setMainStage(stage);
+        stage.show();
 
         // Check command-line arguments
         List<String> rawArgs = getParameters().getRaw();
@@ -79,5 +75,6 @@ public class Main extends Application {
             throw new RuntimeException(e);
         }
         launch(args);
-    }
+    } // method ends
+
 } // class ends

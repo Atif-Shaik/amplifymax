@@ -126,10 +126,6 @@ public class BannerViewController {
         this.mainStage = mainStage;
     } // end
 
-    public boolean getSongLoadedViaOpenFolder() {
-        return !isSongLoadedViaOpenFolder;
-    } // ends
-
     public void setSongLoadedViaOpenFolder(boolean isSongLoaded) {
         this.isSongLoadedViaOpenFolder = isSongLoaded;
     } // end

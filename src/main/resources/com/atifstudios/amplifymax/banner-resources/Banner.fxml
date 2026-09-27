@@ -22,12 +22,12 @@
             <Insets left="10.0"/>
         </HBox.margin>
         <Region prefHeight="40"/>
-        <Label fx:id="titleLabel" styleClass="title-label" text="(Song Title)" textFill="WHITE" VBox.vgrow="ALWAYS">
+        <Label fx:id="titleLabel" styleClass="title-label" textFill="WHITE" VBox.vgrow="ALWAYS">
             <VBox.margin>
                 <Insets right="10.0"/>
             </VBox.margin>
         </Label>
-        <Label fx:id="artistLabel" styleClass="subtitle" text="Artist Name" textFill="WHITE" VBox.vgrow="ALWAYS">
+        <Label fx:id="artistLabel" styleClass="subtitle" textFill="WHITE" VBox.vgrow="ALWAYS">
             <VBox.margin>
                 <Insets right="10.0"/>
             </VBox.margin>

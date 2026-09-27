@@ -59,13 +59,10 @@ public class HomeController {
         bannerViewController.setMediaController(mediaController);
     } // method ends
 
-    public TitleBarController getTitleBarController() {
-        return titleBarController;
-    }
-
     public void setMainStage(Stage mainStage) {
         bannerViewController.setMainStage(mainStage);
         mediaController.setMainStage(mainStage);
+        titleBarController.setStage(mainStage);
     } // end
 
     public void cliMusicLoader(File audioFile) {

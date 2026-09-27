@@ -33,9 +33,9 @@
 }
 
 .lyrics-label {
-    -fx-font-weight: bold;
-    -fx-font-style: italic;
-    -fx-font-size: 15px;
+    -fx-font-family: "Poppins Bold";
+    -fx-font-size: 14px;
+    -fx-text-fill: #e6e6e6;
 }
 
 .subtitle {

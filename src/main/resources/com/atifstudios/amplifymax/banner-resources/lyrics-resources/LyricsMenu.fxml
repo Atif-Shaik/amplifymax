@@ -8,26 +8,26 @@
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.banner.lyrics.LyricsMenuController"
       prefHeight="100.0" prefWidth="140.0"
-      stylesheets="@LyricsMenuStyle.css" alignment="CENTER">
-    <MFXButton alignment="CENTER_LEFT" text="View Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleViewButton">
+      stylesheets="@LyricsMenuStyle.css" alignment="CENTER" styleClass="lyrics-pane">
+    <MFXButton fx:id="viewBtn" alignment="CENTER_LEFT" text="View Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleViewButton">
         <graphic>
-            <FontIcon iconLiteral="mdi-eye" iconSize="20"/>
+            <FontIcon fx:id="viewIcon" iconLiteral="mdi-eye" iconSize="20"/>
         </graphic>
         <VBox.margin>
             <Insets right="5" left="5" top="5"/>
         </VBox.margin>
     </MFXButton>
-    <MFXButton alignment="CENTER_LEFT" text="Replace Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleReplaceButton">
+    <MFXButton fx:id="reloadBtn" alignment="CENTER_LEFT" text="Replace Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleReplaceButton">
         <graphic>
-            <FontIcon iconLiteral="mdi-reload" iconSize="20"/>
+            <FontIcon fx:id="reloadIcon" iconLiteral="mdi-reload" iconSize="20"/>
         </graphic>
         <VBox.margin>
             <Insets right="5" left="5"/>
         </VBox.margin>
     </MFXButton>
-    <MFXButton alignment="CENTER_LEFT" text="Delete Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleDeleteButton">
+    <MFXButton fx:id="deleteBtn" alignment="CENTER_LEFT" text="Delete Lyrics" prefWidth="130" prefHeight="30" styleClass="lyrics-button" onAction="#handleDeleteButton">
         <graphic>
-            <FontIcon iconLiteral="mdi-delete-forever" iconSize="20"/>
+            <FontIcon fx:id="deleteIcon" iconLiteral="mdi-delete-forever" iconSize="20"/>
         </graphic>
         <VBox.margin>
             <Insets bottom="5" right="5" left="5"/>

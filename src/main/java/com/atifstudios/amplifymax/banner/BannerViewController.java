@@ -370,6 +370,7 @@ public class BannerViewController {
             PopOver lyricsMenu = new PopOver(content);
             lyricsMenu.setTitle("Lyrics Menu");
             lyricsMenu.setArrowLocation(PopOver.ArrowLocation.RIGHT_CENTER);
+            lyricsMenu.setArrowSize(0);
 
             PauseTransition transition = new PauseTransition(Duration.seconds(3));
             transition.setOnFinished( e -> lyricsMenu.hide());
@@ -377,11 +378,18 @@ public class BannerViewController {
             PauseTransition exitDelay = new PauseTransition(Duration.millis(500));
             exitDelay.setOnFinished(e -> lyricsMenu.hide());
 
-            lyricsMenu.setOnShown(e -> transition.playFromStart());
+            lyricsMenu.setOnShown(e -> {
+                transition.playFromStart();
+                lyricsButton.setDisable(true);
+            });
+
+            lyricsMenu.setOnHidden(e ->  lyricsButton.setDisable(false));
+
             lyricsMenu.getRoot().setOnMouseEntered(e -> {
                 transition.stop();
                 exitDelay.stop();
             });
+
             lyricsMenu.getRoot().setOnMouseMoved(e -> transition.stop());
             lyricsMenu.getRoot().setOnMouseExited(e -> exitDelay.playFromStart());
 

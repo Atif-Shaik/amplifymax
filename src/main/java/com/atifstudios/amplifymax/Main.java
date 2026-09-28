@@ -62,7 +62,7 @@ public class Main extends Application {
             File musicFile = new File(filePath);
 
             if (musicFile.exists() && musicFile.isFile()) {
-                homeController.cliMusicLoader(musicFile);
+                Platform.runLater(() -> homeController.cliMusicLoader(musicFile));
             }
         } // if ends
 

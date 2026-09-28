@@ -7,6 +7,10 @@
 }
 
 .lyrics-button:hover {
-    -fx-background-color: #8080ff;
+    -fx-background-color: #003366;
     -fx-text-fill: white;
+}
+
+.lyrics-pane {
+    -fx-background-color: white;
 }

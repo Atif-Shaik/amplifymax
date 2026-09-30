@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:desktop7="http://schemas.microsoft.com/appx/manifest/desktop/windows10/7"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap10 desktop7 rescap">
+    <!--Package created by MSIX Packaging Tool version: 1.2024.405.0-->
+    <Identity Name="AtifStudios.AmplifyMax" Publisher="CN=463EFCF3-4365-48D2-BD76-EBDDCC330727" Version="2.0.1.0" ProcessorArchitecture="x64" />
+    <Properties>
+        <DisplayName>AmplifyMax</DisplayName>
+        <PublisherDisplayName>Atif Studios</PublisherDisplayName>
+        <Description>AmplifyMax</Description>
+        <Logo>Assets\StoreLogo.png</Logo>
+        <uap10:PackageIntegrity>
+            <uap10:Content Enforcement="on" />
+        </uap10:PackageIntegrity>
+    </Properties>
+    <Resources>
+        <Resource Language="en-us" />
+    </Resources>
+    <Dependencies>
+        <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22000.1" />
+        <PackageDependency Name="Microsoft.WindowsAppRuntime.1.4" MinVersion="4000.1010.1349.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+    </Dependencies>
+    <Applications>
+        <Application Id="AMPLIFYMAX" Executable="VFS\ProgramFilesX64\AmplifyMax\AmplifyMax.exe" EntryPoint="Windows.FullTrustApplication">
+            <uap:VisualElements BackgroundColor="transparent" DisplayName="AmplifyMax" Square150x150Logo="Assets\AMPLIFYMAX-Square150x150Logo.png" Square44x44Logo="Assets\AMPLIFYMAX-Square44x44Logo.png" Description="AmplifyMax">
+                <uap:DefaultTile Wide310x150Logo="Assets\AMPLIFYMAX-Wide310x150Logo.png" Square310x310Logo="Assets\AMPLIFYMAX-Square310x310Logo.png" Square71x71Logo="Assets\AMPLIFYMAX-Square71x71Logo.png" />
+            </uap:VisualElements>
+            <Extensions>
+                <!-- Audio File Associations for "Open with" -->
+                <uap:Extension Category="windows.fileTypeAssociation">
+                    <uap:FileTypeAssociation Name="audiofile">
+                        <uap:SupportedFileTypes>
+                            <uap:FileType>.mp3</uap:FileType>
+                            <uap:FileType>.wav</uap:FileType>
+                            <uap:FileType>.flac</uap:FileType>
+                            <uap:FileType>.m4a</uap:FileType>
+                            <uap:FileType>.aac</uap:FileType>
+                            <uap:FileType>.ogg</uap:FileType>
+                        </uap:SupportedFileTypes>
+                        <uap:DisplayName>AmplifyMax Audio File</uap:DisplayName>
+                    </uap:FileTypeAssociation>
+                </uap:Extension>
+
+                <!-- Desktop Shortcuts -->
+                <desktop7:Extension Category="windows.shortcut">
+                    <desktop7:Shortcut File="[{Desktop}]\AmplifyMax.lnk" Icon="[{Package}]\VFS\ProgramFilesX64\AmplifyMax\AmplifyMax.exe" />
+                </desktop7:Extension>
+                <desktop7:Extension Category="windows.shortcut">
+                    <desktop7:Shortcut File="[{Common Programs}]\Unknown\AmplifyMax.lnk" Icon="[{Package}]\VFS\ProgramFilesX64\AmplifyMax\AmplifyMax.exe" />
+                </desktop7:Extension>
+            </Extensions>
+        </Application>
+    </Applications>
+    <Capabilities>
+        <rescap:Capability Name="runFullTrust" />
+    </Capabilities>
+</Package>

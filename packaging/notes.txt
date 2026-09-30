@@ -1,0 +1,82 @@
+*** STEPS TO MAKE APP STANDALONE ***
+
+* Step 1:
+    • Create the jar file using maven.
+    • Example command: mvn clean package
+
+* Step 2:
+    • Test the jar file by executing it using 'java' command in CLI to make sure it runs exactly like in IDE.
+    • Example command:
+            java --module-path "C:\JavaFX\javafx-sdk-25.0.1\lib"
+            --add-modules javafx.base,javafx.controls,javafx.fxml,javafx.media
+            --enable-native-access=ALL-UNNAMED --enable-native-access=javafx.graphics
+            --enable-native-access=javafx.media --sun-misc-unsafe-memory-access=allow
+            -jar AmplifyMAX-1.0.4.0-SNAPSHOT.jar
+
+* Step 3:
+    • Create a custom JRE for the app using 'jlink' to make it standalone (using only java and javafx modules that app needs).
+    • Example command:
+            jlink --module-path "C:\Program Files\Java\jdk-25\jmods;C:\JavaFX\javafx-jmods-25.0.1"
+            --add-modules java.desktop,java.sql,java.base,javafx.base,javafx.controls,javafx.fxml,javafx.media,javafx.web
+            --strip-debug --no-header-files --no-man-pages --output "C:\My Runtime\AmplifyMAX-1.0.2.0-Runtime"
+
+* Step 4:
+    • Use jpackage to create executable file (exe or msi) of your app using the custom JRE.
+    • Example command:
+            jpackage --type msi --name AmplifyMax --app-version 2.0.1.0 --vendor "Atif Studios" --description "Offline Music Player"
+            --copyright "© 2026 Atif Studios" --input . --main-jar "C:\AmplifyMAX jars\AmplifyMax-2.0.1.0\lib\AmplifyMax-2.0.1.0-SNAPSHOT.jar"
+            --main-class com.atifstudios.amplifymax.Launcher --icon "C:\AmplifyMAX jars\AmplifyMAXLogo.ico"
+            --runtime-image "C:\My Runtime\AmplifyMax-v2.0.0.0-Runtime" --win-dir-chooser --win-menu --win-shortcut
+            --java-options "--enable-native-access=ALL-UNNAMED --enable-native-access=javafx.graphics --enable-native-access=javafx.media --sun-misc-unsafe-memory-access=allow"
+            --dest "C:\My MSI Installers"
+
+* Step 5:
+    • Use MSIX Packaging Tool to package your app to .msix app so that it can be published to Microsoft Store.
+    • Note: You will need code signing certificate to package to .msix app.
+
+
+*** STEPS TO CREATE SELF-SIGNING CERTIFICATE ***
+To create and use a self-signed code signing certificate for the **MSIX Packaging Tool**, follow these steps using PowerShell.
+
+* Step 1: Generate the Certificate
+    • Open **PowerShell as Administrator** and run the following command (replace `CN=YourPublisherName` with your preferred publisher name):
+    • Example command:
+            ```powershell
+            $cert = New-SelfSignedCertificate `
+                -Type Custom `
+                -Subject "CN=YourPublisherName" `
+                -KeyUsage DigitalSignature `
+                -FriendlyName "MSIX Dev Certificate" `
+                -CertStoreLocation "Cert:\CurrentUser\My" `
+                -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+
+            ```
+
+            * `1.3.6.1.5.5.7.3.3` specifies Code Signing capabilities.
+            * `2.5.29.19={text}` ensures the certificate is treated as an end-entity rather than a Certificate Authority (CA).
+
+* Step 2: Export as a Password-Protected `.pfx` File
+    • Set a password and export the certificate to a file that the MSIX Packaging Tool can use:
+    • Example command:
+            ```powershell
+            $password = ConvertTo-SecureString -String "YourPasswordHere" -Force -AsPlainText
+
+            Export-PfxCertificate `
+                -Cert $cert `
+                -FilePath "C:\Certificates\MyMSIXCert.pfx" `
+                -Password $password
+
+            ```
+
+* Step 3: Trust the Certificate Locally
+    • Windows will not allow installation of a self-signed MSIX package unless the certificate is added to the machine's **Trusted People** or **Trusted Root Certification Authorities** store:
+    • Example command:
+            ```powershell
+            Import-PfxCertificate `
+                -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" `
+                -FilePath "C:\Certificates\MyMSIXCert.pfx" `
+                -Password $password
+
+            ```
+
+* Step 4: Apply in MSIX Packaging Tool

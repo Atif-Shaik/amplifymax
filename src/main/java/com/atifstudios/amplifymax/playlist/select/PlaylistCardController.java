@@ -8,6 +8,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+import java.time.format.DateTimeFormatter;
+
 public class PlaylistCardController {
     @FXML
     private Label playlistName, dateCreated;
@@ -35,7 +37,8 @@ public class PlaylistCardController {
     public void setPlaylistDetails(Playlist playlist) {
         this.playlist = playlist;
         Title.set(playlist.name());
-        DateTime.set(playlist.createdAt().toString());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a, dd/MM/yyyy");
+        DateTime.set(playlist.createdAt().format(formatter));
     } // end
 
     public void setStage(Stage stage) {

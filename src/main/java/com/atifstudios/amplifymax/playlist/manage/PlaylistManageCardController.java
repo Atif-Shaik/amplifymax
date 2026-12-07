@@ -10,9 +10,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.util.Objects;
 
@@ -58,7 +60,7 @@ public class PlaylistManageCardController {
     public void handleDeleteButton() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/playlist-resources/manage-playlist/Delete.fxml"));
-            HBox root = loader.load();
+            VBox root = loader.load();
             DeleteController deleteController = loader.getController();
             Scene scene = new Scene(root);
             Stage deleteStage = new Stage();
@@ -67,6 +69,8 @@ public class PlaylistManageCardController {
             deleteStage.initOwner(stage);
             deleteStage.setScene(scene);
             deleteStage.initModality(Modality.APPLICATION_MODAL);
+            deleteStage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(deleteStage, 0);
             deleteStage.setResizable(false);
             deleteStage.setTitle("Delete Playlist");
             // --- CENTERING LOGIC HERE ---
@@ -100,6 +104,8 @@ public class PlaylistManageCardController {
             editStage.getIcons().add(icon);
             editStage.setTitle("Edit Playlist");
             editStage.initModality(Modality.APPLICATION_MODAL);
+            editStage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(editStage, 0);
             editStage.setResizable(false);
             // --- CENTERING LOGIC HERE ---
             editStage.setOnShown(event -> {

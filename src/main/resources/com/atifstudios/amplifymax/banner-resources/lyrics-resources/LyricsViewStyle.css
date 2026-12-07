@@ -8,28 +8,65 @@
     src: url("../../../../fonts/Poppins-Regular.ttf");
 }
 
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .title {
     -fx-font-family: "Poppins Bold";
     -fx-font-size: 18px;
     -fx-font-weight: bold;
+    -fx-text-fill: white;
 }
 
 .artist {
     -fx-font-family: "Poppins";
     -fx-font-size: 12px;
+    -fx-text-fill: white;
 }
 
 .lyrics-file {
     -fx-font-weight: bold;
 }
 
+.file-name {
+    -fx-text-fill: blue;
+}
+
 .close-button {
-    -fx-background-color: blue;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
+    -fx-background-color: #00334d;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
 }
 
 .scroll-pane-style {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
+}
+
+.scroll-pane-style .viewport {
+    -fx-background-color: transparent;
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.system-close-button:hover {
+    -fx-background-color: red;
+}
+
+.custom-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
 }

@@ -19,14 +19,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import org.controlsfx.control.Notifications;
 import org.controlsfx.control.PopOver;
@@ -329,7 +327,11 @@ public class MediaController {
                 sleepTimerStage.initOwner(mainStage);
                 sleepTimerStage.setTitle("Timer");
                 sleepTimerStage.setResizable(false);
+
                 sleepTimerStage.initModality(Modality.APPLICATION_MODAL);
+                sleepTimerStage.initStyle(StageStyle.EXTENDED);
+                HeaderBar.setSystemButtonHeight(sleepTimerStage, 0);
+
                 Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
                 sleepTimerStage.getIcons().add(icon);
                 sleepTimerStage.setScene(scene);
@@ -558,19 +560,21 @@ public class MediaController {
             playlistController.setPlayIconToPlayPauseButton();
             playlistController.setPlaying(false);
         } // end
-        showTimeUp();
+        showTimeUp(); // this shows time's up dialog
     } // method ends
 
     private void showTimeUp() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/media-control-resources/sleep-timer/TimeUp.fxml"));
-            HBox root = loader.load();
+            VBox root = loader.load();
             TimeUpController controller = loader.getController();
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.setTitle("Sleep Timer");
             stage.initOwner(mainStage);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setResizable(false);
             stage.setScene(scene);
             Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));

@@ -49,9 +49,6 @@ public class HomeController {
             throw new RuntimeException(e);
         }
 
-        // set initials (we need these instances)
-        titleBarController.setHomePane(homePane);
-
         mediaController.setHomePaneAndBindProperties(homePane);
         mediaController.setBannerViewController(bannerViewController);
 

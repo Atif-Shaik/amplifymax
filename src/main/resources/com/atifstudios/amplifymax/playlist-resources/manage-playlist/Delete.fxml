@@ -7,34 +7,56 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
-<HBox xmlns="http://javafx.com/javafx"
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.Region?>
+<VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.playlist.manage.DeleteController"
-      prefHeight="140.0" prefWidth="410.0"
+      prefHeight="185.0" prefWidth="390.0" styleClass="dialog-pane"
       stylesheets="@DeleteStyle.css" spacing="10">
-    <ImageView preserveRatio="true" fitWidth="60" fitHeight="60">
-        <Image url="@../../../../../assets/question.png"/>
-        <HBox.margin>
-            <Insets top="15" left="20"/>
-        </HBox.margin>
-    </ImageView>
-    <VBox spacing="5">
-        <Label wrapText="true" text="Are you sure you want to delete this playlist?" styleClass="title">
-            <VBox.margin>
-                <Insets top="15" right="10"/>
-            </VBox.margin>
-        </Label>
-        <Label text="This action cannot be undone." styleClass="subtitle"/>
-        <HBox spacing="10" alignment="CENTER_RIGHT">
-            <VBox.margin>
-                <Insets top="8"/>
-            </VBox.margin>
-            <MFXButton text="DELETE" prefWidth="70" prefHeight="30" styleClass="delete-button" onAction="#handleDeleteButton"/>
-            <MFXButton text="CANCEL" prefWidth="70" prefHeight="30" styleClass="cancel-button" onAction="#handleCancelButton">
-                <HBox.margin>
-                    <Insets right="10"/>
-                </HBox.margin>
-            </MFXButton>
-        </HBox>
-    </VBox>
-</HBox>
+
+    <HBox styleClass="custom-top-box" alignment="CENTER_LEFT" spacing="5">
+        <ImageView fx:id="appIcon" fitWidth="20" fitHeight="20" preserveRatio="true" pickOnBounds="true" onMouseClicked="#handleSystemExitButton">
+            <Image url="@../../../../../assets/logo.png"/>
+            <HBox.margin>
+                <Insets left="3.0"/>
+            </HBox.margin>
+        </ImageView>
+        <Label style="-fx-text-fill: #fff;" text="Delete Playlist"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <MFXButton focusTraversable="false" text="" prefWidth="20" prefHeight="20" styleClass="system-close-button" onAction="#handleExitButton">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="mdi-window-close" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+    </HBox>
+
+    <HBox spacing="10">
+        <ImageView preserveRatio="true" fitWidth="60" fitHeight="60">
+            <Image url="@../../../../../assets/question.png"/>
+            <HBox.margin>
+                <Insets left="20"/>
+            </HBox.margin>
+        </ImageView>
+        <VBox spacing="5">
+            <Label wrapText="true" text="Are you sure you want to delete this playlist?" styleClass="title"/>
+            <Label text="This action cannot be undone." styleClass="subtitle"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" styleClass="custom-botton-box" alignment="CENTER_RIGHT">
+        <VBox.margin>
+            <Insets top="10"/>
+        </VBox.margin>
+        <MFXButton focusTraversable="false" text="DELETE" prefWidth="70" prefHeight="30" styleClass="delete-button" onAction="#handleDeleteButton">
+            <HBox.margin>
+                <Insets top="10" bottom="10"/>
+            </HBox.margin>
+        </MFXButton>
+        <MFXButton focusTraversable="false" text="CANCEL" prefWidth="70" prefHeight="30" styleClass="cancel-button" onAction="#handleCancelButton">
+            <HBox.margin>
+                <Insets top="10" bottom="10" right="10"/>
+            </HBox.margin>
+        </MFXButton>
+    </HBox>
+</VBox>

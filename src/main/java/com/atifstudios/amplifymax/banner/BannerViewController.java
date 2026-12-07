@@ -20,11 +20,13 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import org.controlsfx.control.PopOver;
 import org.kordamp.ikonli.javafx.FontIcon;
@@ -407,12 +409,14 @@ public class BannerViewController {
     public void showDeleteLyricsConfirmation() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/banner-resources/lyrics-resources/DeleteLyricsDialog.fxml"));
-            HBox root = loader.load();
+            VBox root = loader.load();
             DeleteLyricsController controller = loader.getController();
 
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.initOwner(mainStage);
             stage.setResizable(false);
             stage.setTitle("Delete Lyrics");
@@ -475,6 +479,8 @@ public class BannerViewController {
             stage.setResizable(false);
             stage.initOwner(mainStage);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
             stage.getIcons().add(icon);
             stage.setScene(scene);

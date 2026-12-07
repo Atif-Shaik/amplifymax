@@ -1,7 +1,11 @@
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .title {
     -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-text-fill: blue;
+    -fx-text-fill: #fff;
     -fx-font-style: italic;
 }
 
@@ -9,16 +13,40 @@
     -fx-font-size: 12px;
     -fx-font-weight: bold;
     -fx-font-style: italic;
+    -fx-text-fill: #fff;
 }
 
 .delete-button {
-    -fx-background-color: blue;
+    -fx-background-color: #000066;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
     -fx-font-weight: bold;
     -fx-text-fill: white;
 }
 
 .cancel-button {
-    -fx-background-color: red;
+    -fx-background-color: #330000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
     -fx-font-weight: bold;
     -fx-text-fill: white;
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.system-close-button:hover {
+    -fx-background-color: red;
+}
+
+.custom-top-box {
+    -fx-border-color: #444;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
 }

@@ -1,4 +1,9 @@
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .manage-playlist-label {
+    -fx-text-fill: white;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
@@ -8,8 +13,34 @@
     -fx-border-color: transparent;
 }
 
+.scroll-pane-style .viewport {
+    -fx-background-color: transparent;
+}
+
 .custom-button {
-    -fx-background-color: blue;
+    -fx-background-color: #00334d;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
     -fx-text-fill: white;
     -fx-font-weight: bold;
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.system-close-button:hover {
+    -fx-background-color: red;
+}
+
+.custom-top-box {
+    -fx-border-color: #444;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
 }

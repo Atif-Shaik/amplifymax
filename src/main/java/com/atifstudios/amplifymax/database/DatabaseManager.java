@@ -72,7 +72,7 @@ public class DatabaseManager {
                     stmt.close();
                 }
             } // end
-            PlaylistRepository.addPlaylist("Liked Songs");
+            PlaylistRepository.addPlaylist("Liked Songs", null);
         } catch (IOException | SQLException e) {
             throw new RuntimeException(e);
         }

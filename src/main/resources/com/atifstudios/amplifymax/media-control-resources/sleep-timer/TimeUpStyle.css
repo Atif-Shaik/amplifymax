@@ -1,10 +1,15 @@
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .title {
-    -fx-text-fill: blue;
+    -fx-text-fill: #fff;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .subtitle {
+    -fx-text-fill: #fff;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
     -fx-font-style: italic;
@@ -13,5 +18,27 @@
 .ok-button {
     -fx-text-fill: #ffffff;
     -fx-font-weight: bold;
-    -fx-background-color: blue;
+    -fx-background-color: #0F172A;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.system-close-button:hover {
+    -fx-background-color: red;
+}
+
+.custom-top-box {
+    -fx-border-color: #444;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
 }

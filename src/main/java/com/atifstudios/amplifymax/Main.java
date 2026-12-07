@@ -49,7 +49,7 @@ public class Main extends Application {
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
-        stage.initStyle(StageStyle.TRANSPARENT);
+        stage.initStyle(StageStyle.EXTENDED);
         stage.setScene(scene);
 
         homeController.setMainStage(stage);

@@ -1,4 +1,9 @@
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .create-label {
+    -fx-text-fill: white;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
@@ -6,13 +11,60 @@
 .custom-create-button {
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
-    -fx-background-color: blue;
+    -fx-background-color: #000066;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
 }
 
 .custom-cancel-button {
-    -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
+    -fx-background-color: #330000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.system-close-button:hover {
     -fx-background-color: red;
 }
 
+.custom-top-box {
+    -fx-border-color: #444;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.text-area {
+    -fx-background-color: #c1f1f1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+.text-area .floating-text {
+    -fx-background-color: #c1f1f1;
+    -fx-padding: 0 4px;
+    -fx-font-style: italic;
+}
+
+.text-area:focus-within .floating-text {
+    -fx-text-fill: blue;
+}
+
+.text-area .text-field {
+    -fx-text-fill: #000;
+}
+
+.text-area:focus-within {
+    -fx-border-color: #3385ff;
+    -fx-border-width: 2px;
+}

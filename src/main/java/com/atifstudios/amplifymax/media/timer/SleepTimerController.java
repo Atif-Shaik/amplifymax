@@ -3,12 +3,20 @@ package com.atifstudios.amplifymax.media.timer;
 import com.atifstudios.amplifymax.media.MediaController;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.geometry.Side;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 public class SleepTimerController {
     @FXML
@@ -16,6 +24,9 @@ public class SleepTimerController {
 
     @FXML
     private Label timerLabel;
+
+    @FXML
+    private ImageView appIcon;
 
     private Stage stage;
     private MediaController controller;
@@ -90,6 +101,29 @@ public class SleepTimerController {
         }
     } // method ends
 
+    @FXML
+    public void handleExitButton() {
+        stage.close();
+    } // end
+
+    @FXML
+    public void handleSystemExitButton() {
+        ContextMenu systemExitMenu = new ContextMenu();
+        MenuItem closeMenuItem = new MenuItem("Close");
+        FontIcon closeIcon = new FontIcon("mdi-window-close");
+        closeIcon.setIconSize(15);
+        closeIcon.setIconColor(Paint.valueOf("#fff"));
+        closeMenuItem.setGraphic(closeIcon);
+        closeMenuItem.setAccelerator(KeyCombination.valueOf("Alt+F4"));
+
+        closeMenuItem.setOnAction(e -> stage.close());
+        systemExitMenu.getItems().addAll(closeMenuItem);
+
+        systemExitMenu.setStyle("-fx-background-color: #0F172A; -fx-border-color: #444; -fx-border-width: 2px; -fx-selection-bar: #003333; -fx-selection-bar-text: #ffffff;");
+
+        systemExitMenu.show(appIcon, Side.BOTTOM, 0, 4);
+    } // method ends
+
     private void startTimer() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             counting++;
@@ -101,6 +135,7 @@ public class SleepTimerController {
 
         timeline.setOnFinished(event -> {
             Timer.set("Timer has not set");
+            time.selectToggle(null);
             isTimerSet = false;
             controller.setTimerIconColor("#ffffff");
             controller.stopMusic(); // stops music

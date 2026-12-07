@@ -1,8 +1,11 @@
 package com.atifstudios.amplifymax.playlist;
 
 import com.atifstudios.amplifymax.database.DatabaseManager;
+import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import org.controlsfx.control.Notifications;
+import org.sqlite.SQLiteErrorCode;
+import org.sqlite.SQLiteException;
 
 import java.sql.*;
 import java.time.LocalDateTime;
@@ -11,15 +14,43 @@ import java.util.List;
 
 public interface PlaylistRepository {
 
-    static void addPlaylist(String playlistName) {
+    static void addPlaylist(String playlistName, Stage mainStage) {
         String sql = "INSERT INTO playlists (name) VALUES (?)";
 
         try (Connection connection = DatabaseManager.getConnection(); PreparedStatement pstmt = connection.prepareStatement(sql)){
             pstmt.setString(1, playlistName);
-            pstmt.executeUpdate();
+            int result = pstmt.executeUpdate();
+
+            if (result == 1 && mainStage != null) {
+                Notifications.create()
+                        .title("Playlist Created")
+                        .text("\"" + playlistName + "\" has been added to your library.")
+                        .position(Pos.BOTTOM_RIGHT)
+                        .owner(mainStage)
+                        .showInformation();
+            } // ends
+        } catch (SQLiteException e) { // This will trigger if the user tries to add the playlist that already exists
+            if (e.getResultCode() == SQLiteErrorCode.SQLITE_CONSTRAINT_UNIQUE) {
+                if (mainStage != null) {
+                    Notifications.create()
+                            .title("Duplicate Playlist Name")
+                            .text(playlistName + " already exists.")
+                            .owner(mainStage)
+                            .position(Pos.BOTTOM_RIGHT)
+                            .showError();
+                } // end
+            } // end
         } catch (SQLException e) {
-            // This will trigger if the user tries to add the playlist that already exists
-        } // end
+            if (mainStage != null) {
+                Notifications.create()
+                        .title("Database Error")
+                        .text("Something went wrong. Please try again.")
+                        .owner(mainStage)
+                        .position(Pos.BOTTOM_RIGHT)
+                        .showError();
+            } // end
+        } // try-catch ends
+
     } // method ends
 
     static void addSong(String filePath) {

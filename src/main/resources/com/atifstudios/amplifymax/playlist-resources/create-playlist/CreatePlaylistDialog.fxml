@@ -6,23 +6,48 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.playlist.create.CreatePlaylistDialogController"
-      prefHeight="150.0" prefWidth="430.0"
+      prefHeight="210.0" prefWidth="430.0" styleClass="dialog-pane"
       spacing="10" stylesheets="@CreatePlaylistDialogStyle.css"
       alignment="TOP_CENTER">
 
+    <HBox styleClass="custom-top-box" alignment="CENTER_LEFT" spacing="5">
+        <ImageView fx:id="appIcon" fitWidth="20" fitHeight="20" preserveRatio="true" pickOnBounds="true" onMouseClicked="#handleSystemExitButton">
+            <Image url="@../../../../../assets/logo.png"/>
+            <HBox.margin>
+                <Insets left="3.0"/>
+            </HBox.margin>
+        </ImageView>
+        <Label style="-fx-text-fill: #fff;" text="Create Playlist"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <MFXButton focusTraversable="false" text="" prefWidth="20" prefHeight="20" styleClass="system-close-button" onAction="#handleExitButton">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="mdi-window-close" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+    </HBox>
+
     <Label text="Create Music Library" styleClass="create-label"/>
-    <MFXTextField fx:id="playlistField" promptText="Enter playlist name" floatingText="Playlist Name" prefWidth="380" prefHeight="40"/>
-    <HBox alignment="CENTER_RIGHT" spacing="10">
+    <MFXTextField fx:id="playlistField" styleClass="text-area" promptText="Enter playlist name" onKeyPressed="#handleEnterButton" floatingText="Playlist Name" prefWidth="380" prefHeight="60"/>
+
+    <HBox styleClass="custom-botton-box" alignment="CENTER_RIGHT" spacing="10">
         <VBox.margin>
             <Insets top="10"/>
         </VBox.margin>
-        <MFXButton text="CREATE" styleClass="custom-create-button" prefWidth="80" prefHeight="30" onAction="#handleCreateButton"/>
-        <MFXButton text="CANCEL" styleClass="custom-cancel-button" prefWidth="80" prefHeight="30" onAction="#handleCancelButton">
+        <MFXButton focusTraversable="false" text="CREATE" styleClass="custom-create-button" prefWidth="80" prefHeight="30" onAction="#handleCreateButton">
             <HBox.margin>
-                <Insets right="25"/>
+                <Insets top="10"/>
+            </HBox.margin>
+        </MFXButton>
+        <MFXButton focusTraversable="false" text="CANCEL" styleClass="custom-cancel-button" prefWidth="80" prefHeight="30" onAction="#handleCancelButton">
+            <HBox.margin>
+                <Insets top="10" right="10"/>
             </HBox.margin>
         </MFXButton>
     </HBox>

@@ -24,4 +24,8 @@
             <Insets right="5"/>
         </HBox.margin>
     </MFXButton>
+
+    <VBox.margin>
+        <Insets top="2.5" bottom="2.5" left="10" right="10"/>
+    </VBox.margin>
 </HBox>

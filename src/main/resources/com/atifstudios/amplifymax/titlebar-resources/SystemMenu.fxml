@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.Region?>
+<ContextMenu xmlns="http://javafx.com/javafx"
+             xmlns:fx="http://javafx.com/fxml"
+             fx:controller="com.atifstudios.amplifymax.titlebar.SystemMenuController"
+             style="-fx-background-color: #0F172A;
+                    -fx-border-color: #444;
+                    -fx-border-width: 2px;
+                    -fx-selection-bar: #003333;
+                    -fx-selection-bar-text: #ffffff;">
+    <items>
+        <MenuItem style="-fx-text-fill: #fff;" text="Restore" onAction="#handleRestore">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="far-window-restore" iconSize="15"/>
+            </graphic>
+        </MenuItem>
+        <MenuItem style="-fx-text-fill: #fff;" text="Minimize" onAction="#handleMinimize">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="far-window-minimize" iconSize="15"/>
+            </graphic>
+        </MenuItem>
+        <MenuItem style="-fx-text-fill: #fff;" text="Maximize" onAction="#handleMaximize">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="far-window-maximize" iconSize="15"/>
+            </graphic>
+        </MenuItem>
+        <SeparatorMenuItem>
+            <content>
+                <Region prefHeight="1.0" maxWidth="Infinity"
+                        style="-fx-background-color: #444;" />
+            </content>
+        </SeparatorMenuItem>
+        <MenuItem style="-fx-text-fill: #fff;" text="Close" accelerator="Alt+F4" onAction="#handleExit">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="far-window-close" iconSize="15"/>
+            </graphic>
+        </MenuItem>
+    </items>
+
+</ContextMenu>

@@ -22,6 +22,7 @@ import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.controlsfx.control.Notifications;
 import org.kordamp.ikonli.javafx.FontIcon;
 
@@ -251,6 +252,8 @@ public class PlaylistController {
             stage.setTitle("Create Playlist");
             stage.initOwner(mainStage);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setResizable(false);
             Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
             stage.getIcons().add(icon);
@@ -325,6 +328,8 @@ public class PlaylistController {
             Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
             stage.getIcons().add(icon);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setScene(scene);
             // --- CENTERING LOGIC HERE ---
             stage.setOnShown(event -> {
@@ -358,6 +363,8 @@ public class PlaylistController {
             stage.getIcons().add(icon);
             stage.initOwner(mainStage);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setScene(scene);
             // --- CENTERING LOGIC HERE ---
             stage.setOnShown(event -> {
@@ -391,6 +398,8 @@ public class PlaylistController {
             stage.setTitle("Help Center");
             stage.setResizable(false);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.initOwner(mainStage);
             Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));
             stage.getIcons().add(icon);
@@ -405,6 +414,7 @@ public class PlaylistController {
                 }
             });
             helpCenterController.setMainStage(mainStage);
+            helpCenterController.setStage(stage);
             stage.showAndWait();
         } catch (IOException e) {
             throw new RuntimeException(e);

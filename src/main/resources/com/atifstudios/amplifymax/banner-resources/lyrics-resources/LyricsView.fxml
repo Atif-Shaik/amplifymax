@@ -4,14 +4,32 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.banner.lyrics.LyricsViewController"
-      prefHeight="470.0" prefWidth="620.0"
-      stylesheets="@LyricsViewStyle.css" spacing="5"
-      alignment="TOP_LEFT">
-    <HBox prefHeight="90" alignment="CENTER_LEFT" spacing="10">
+      prefHeight="496.0" prefWidth="620.0" styleClass="dialog-pane"
+      stylesheets="@LyricsViewStyle.css">
+
+    <HBox alignment="CENTER_LEFT" spacing="5">
+        <ImageView fx:id="appIcon" fitWidth="20" fitHeight="20" preserveRatio="true" pickOnBounds="true" onMouseClicked="#handleSystemExitButton">
+            <Image url="@../../../../../assets/logo.png"/>
+            <HBox.margin>
+                <Insets left="3.0"/>
+            </HBox.margin>
+        </ImageView>
+        <Label style="-fx-text-fill: #fff;" text="Lyrics"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <MFXButton focusTraversable="false" text="" prefWidth="20" prefHeight="20" styleClass="system-close-button" onAction="#handleExitButton">
+            <graphic>
+                <FontIcon iconColor="#fff" iconLiteral="mdi-window-close" iconSize="20"/>
+            </graphic>
+        </MFXButton>
+    </HBox>
+
+    <HBox styleClass="custom-box" prefHeight="90" alignment="CENTER_LEFT" spacing="10">
         <ImageView fx:id="banner" fitWidth="70" fitHeight="70">
             <HBox.margin>
                 <Insets left="10"/>
@@ -19,7 +37,7 @@
         </ImageView>
         <VBox>
             <HBox.margin>
-                <Insets top="10" right="10"/>
+                <Insets top="5" right="10"/>
             </HBox.margin>
             <Label fx:id="title" styleClass="title"/>
             <Label fx:id="artist" styleClass="artist"/>
@@ -27,21 +45,22 @@
                 <VBox.margin>
                     <Insets top="5"/>
                 </VBox.margin>
-                <Label prefWidth="60" text="Lyrics File: " style="-fx-text-fill: blue"/>
-                <Label fx:id="file" prefWidth="345"/>
+                <Label prefWidth="60" text="Lyrics File: " style="-fx-text-fill: #fff;"/>
+                <Label fx:id="file" prefWidth="345" styleClass="file-name"/>
             </HBox>
         </VBox>
     </HBox>
     <ScrollPane styleClass="scroll-pane-style" prefHeight="320" vbarPolicy="NEVER" hbarPolicy="NEVER" fitToWidth="true">
         <VBox.margin>
-            <Insets left="10" right="10"/>
+            <Insets bottom="3" top="3" left="10" right="10"/>
         </VBox.margin>
         <VBox fx:id="content"/>
     </ScrollPane>
-    <HBox prefHeight="50" alignment="CENTER_RIGHT">
-        <VBox.margin>
-            <Insets left="10" right="10"/>
-        </VBox.margin>
-        <MFXButton text="CLOSE" prefHeight="30" prefWidth="90" styleClass="close-button" onAction="#handleCloseButton"/>
+    <HBox styleClass="custom-botton-box" prefHeight="50" alignment="CENTER_RIGHT">
+        <MFXButton focusTraversable="false" text="CLOSE" prefHeight="30" prefWidth="90" styleClass="close-button" onAction="#handleCloseButton">
+            <HBox.margin>
+                <Insets right="10"/>
+            </HBox.margin>
+        </MFXButton>
     </HBox>
 </VBox>

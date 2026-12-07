@@ -1,6 +1,10 @@
+.dialog-pane {
+    -fx-background-color: #0F172A;
+}
+
 .title {
     -fx-font-size: 34px;
-    -fx-text-fill: #001a66;
+    -fx-text-fill: #fff;
     -fx-font-weight: bold;
     -fx-font-style: italic;
 }
@@ -10,10 +14,15 @@
     -fx-border-color: transparent;
 }
 
+.scroll-pane-style .viewport {
+    -fx-background-color: transparent;
+}
+
 .close-button {
-    -fx-background-color: blue;
-    -fx-text-fill: #ffffff;
     -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #00334d;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 5, 0.0, 0, 1);
 }
 
 .search-button {
@@ -35,13 +44,14 @@
 }
 
 .sub-title {
-    -fx-text-fill: #001a66;
+    -fx-text-fill: #fff;
     -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
 .followup-text {
     -fx-font-size: 16px;
+    -fx-text-fill: #fff;
 }
 
 .search-item {
@@ -58,15 +68,36 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-font-style: italic;
-    -fx-text-fill: #001a66;
+    -fx-text-fill: #fff;
 }
 
 .socials-label {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #001a66;
+    -fx-text-fill: #fff;
 }
 
 .socials {
     -fx-cursor: hand;
+}
+
+.system-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.system-close-button:hover {
+    -fx-background-color: red;
+}
+
+.custom-top-box {
+    -fx-border-color: #444;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
+}
+
+.custom-botton-box {
+    -fx-border-color: #444;
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.5, 0, 0);
 }

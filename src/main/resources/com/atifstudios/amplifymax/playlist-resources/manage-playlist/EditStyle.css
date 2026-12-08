@@ -45,7 +45,7 @@
 
 .text-area {
     -fx-background-color: #c1f1f1;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-background-radius: 6px;
     -fx-border-radius: 6px;
@@ -66,5 +66,32 @@
 
 .text-area:focus-within {
     -fx-border-color: #3385ff;
+    -fx-border-width: 2px;
+}
+/******Long text*******/
+.text-area-long {
+    -fx-background-color: #c1f1f1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.text-area-long .floating-text {
+    -fx-background-color: #c1f1f1;
+    -fx-padding: 0 4px;
+    -fx-font-style: italic;
+}
+
+.text-area-long:focus-within .floating-text {
+    -fx-text-fill: red;
+}
+
+.text-area-long .text-field {
+    -fx-text-fill: #000;
+}
+
+.text-area-long:focus-within {
+    -fx-border-color: red;
     -fx-border-width: 2px;
 }

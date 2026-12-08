@@ -22,6 +22,32 @@ public class EditController {
 
     private PlaylistManageCardController controller;
     private Stage stage;
+    private final int LENGTH = 50;
+
+    public void initialize() {
+        playlistNameField.setTextLimit(LENGTH);
+        var classes = playlistNameField.getStyleClass();
+
+        playlistNameField.textProperty().addListener((observable, oldValue, newValue) -> {
+
+            if(newValue.length() == LENGTH) {
+                if(classes.contains("text-area")) {
+                    classes.remove("text-area");
+                    classes.add("text-area-long");
+
+                    playlistNameField.setFloatingText("Too Long Playlist Name");
+                }
+            } else if(newValue.length() < LENGTH) {
+                if(classes.contains("text-area-long")) {
+                    classes.remove("text-area-long");
+                    classes.add("text-area");
+
+                    playlistNameField.setFloatingText("Playlist Name");
+                }
+            }
+        });
+
+    } // initialize ends
 
     public void setController(PlaylistManageCardController controller) {
         this.controller = controller;

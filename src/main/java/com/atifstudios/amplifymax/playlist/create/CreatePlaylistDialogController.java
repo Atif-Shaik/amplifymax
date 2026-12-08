@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Side;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCombination;
@@ -22,8 +23,30 @@ public class CreatePlaylistDialogController {
     private ImageView appIcon;
 
     private Stage stage;
+    private final int LENGTH = 50;
 
     public void initialize() {
+        playlistField.setTextLimit(LENGTH);
+        var classes = playlistField.getStyleClass();
+
+        playlistField.textProperty().addListener((observable, oldValue, newValue) -> {
+
+            if(newValue.length() == LENGTH) {
+                if(classes.contains("text-area")) {
+                    classes.remove("text-area");
+                    classes.add("text-area-long");
+
+                    playlistField.setFloatingText("Too Long Playlist Name");
+                }
+            } else if(newValue.length() < LENGTH) {
+                if(classes.contains("text-area-long")) {
+                    classes.remove("text-area-long");
+                    classes.add("text-area");
+
+                    playlistField.setFloatingText("Playlist Name");
+                }
+            }
+        });
 
     } // initialize ends
 

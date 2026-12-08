@@ -13,7 +13,7 @@
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.playlist.manage.EditController"
-      prefHeight="205.0" prefWidth="400.0" styleClass="dialog-pane"
+      prefHeight="215.0" prefWidth="400.0" styleClass="dialog-pane"
       stylesheets="@EditStyle.css" alignment="TOP_CENTER" spacing="10">
 
     <HBox styleClass="custom-top-box" alignment="CENTER_LEFT" spacing="5">
@@ -33,7 +33,7 @@
     </HBox>
 
     <Label styleClass="title" text="Rename Playlist"/>
-    <MFXTextField fx:id="playlistNameField" styleClass="text-area" promptText="Enter new playlist name" floatingText="Playlist Name" onKeyPressed="#handleEnterButton" prefHeight="50" prefWidth="355"/>
+    <MFXTextField fx:id="playlistNameField" styleClass="text-area" promptText="Enter new playlist name" floatingText="Playlist Name" onKeyPressed="#handleEnterButton" prefHeight="60" prefWidth="355"/>
     <HBox alignment="CENTER_RIGHT" styleClass="custom-botton-box" spacing="10">
         <VBox.margin>
             <Insets top="10"/>

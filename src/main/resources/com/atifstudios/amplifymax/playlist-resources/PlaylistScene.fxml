@@ -98,17 +98,17 @@
             <VBox.margin>
                <Insets top="10.0" left="10.0" right="10.0"/>
             </VBox.margin>
-            <HBox alignment="CENTER_LEFT" prefWidth="280">
+            <HBox fx:id="titleContainer" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
                <Label fx:id="playlistLabel" styleClass="playlist-label"/>
             </HBox>
-            <Region HBox.hgrow="ALWAYS"/>
+
             <MFXButton focusTraversable="false" fx:id="addSongInPlaylistBtn" text="" styleClass="select-playlist-button" prefHeight="35"
                        prefWidth="35" onAction="#handleAddSongButton">
                <graphic>
                   <FontIcon iconColor="#ffffff" iconLiteral="bi-plus-square-fill" iconSize="20"/>
                </graphic>
             </MFXButton>
-            <MFXButton focusTraversable="false" text="Select Playlist" styleClass="select-playlist-button"
+            <MFXButton focusTraversable="false" HBox.hgrow="ALWAYS" text="Select Playlist" styleClass="select-playlist-button"
                        prefHeight="35" prefWidth="110" onAction="#handleSelectPlaylistButton">
                <HBox.margin>
                   <Insets right="5.0"/>

@@ -61,6 +61,9 @@ public class PlaylistController {
     @FXML
     private Label titleLabel, artistLabel, playlistLabel;
 
+    @FXML
+    private HBox titleContainer;
+
     private BorderPane homePane;
     private Stage mainStage;
     private HBox bannerPane;
@@ -104,6 +107,7 @@ public class PlaylistController {
 
         // binding
         playlistScroll.prefHeightProperty().bind(playlistView.heightProperty().multiply(0.81));
+        playlistLabel.prefWidthProperty().bind(titleContainer.widthProperty());
 
         playlistSelectionArea.setHgap(10);
         playlistSelectionArea.setVgap(10);

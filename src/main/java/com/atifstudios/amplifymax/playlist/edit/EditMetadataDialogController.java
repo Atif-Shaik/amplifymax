@@ -1,27 +1,36 @@
 package com.atifstudios.amplifymax.playlist.edit;
 
-import com.atifstudios.amplifymax.media.MediaLoader;
 import com.atifstudios.amplifymax.playlist.MetaDataManager;
 import com.atifstudios.amplifymax.playlist.MusicCardController;
 import com.atifstudios.amplifymax.playlist.PlaylistController;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Side;
 import javafx.scene.Scene;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HeaderBar;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Paint;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.controlsfx.control.Notifications;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.File;
 import java.util.Objects;
 
 public class EditMetadataDialogController {
     @FXML
-    private ImageView banner;
+    private ImageView banner, appIcon;
 
     @FXML
     private MFXTextField titleField, artistField, albumField;
@@ -38,6 +47,36 @@ public class EditMetadataDialogController {
         fileOpener = new FileChooser();
         fileOpener.setTitle("Select an image file");
         fileOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg"));
+
+        titleField.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.DOWN) {
+                artistField.requestFocus();
+                event.consume(); // Prevent inner field from moving caret
+            } else if (event.getCode() == KeyCode.UP) {
+                albumField.requestFocus();
+                event.consume();
+            }
+        });
+
+        artistField.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.DOWN) {
+                albumField.requestFocus();
+                event.consume(); // Prevent inner field from moving caret
+            } else if (event.getCode() == KeyCode.UP) {
+                titleField.requestFocus();
+                event.consume();
+            }
+        });
+
+        albumField.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.DOWN) {
+                titleField.requestFocus();
+                event.consume(); // Prevent inner field from moving caret
+            } else if (event.getCode() == KeyCode.UP) {
+                artistField.requestFocus();
+                event.consume();
+            }
+        });
     } // initialize ends
 
     public void setPlaylistController(PlaylistController playlistController) {
@@ -63,6 +102,29 @@ public class EditMetadataDialogController {
     } // method ends
 
     @FXML
+    public void handleExitButton() {
+        stage.close();
+    } // end
+
+    @FXML
+    public void handleSystemExitButton() {
+        ContextMenu systemExitMenu = new ContextMenu();
+        MenuItem closeMenuItem = new MenuItem("Close");
+        FontIcon closeIcon = new FontIcon("mdi-window-close");
+        closeIcon.setIconSize(15);
+        closeIcon.setIconColor(Paint.valueOf("#fff"));
+        closeMenuItem.setGraphic(closeIcon);
+        closeMenuItem.setAccelerator(KeyCombination.valueOf("Alt+F4"));
+
+        closeMenuItem.setOnAction(e -> stage.close());
+        systemExitMenu.getItems().addAll(closeMenuItem);
+
+        systemExitMenu.setStyle("-fx-background-color: #0F172A; -fx-border-color: #444; -fx-border-width: 2px; -fx-selection-bar: #003333; -fx-selection-bar-text: #ffffff;");
+
+        systemExitMenu.show(appIcon, Side.BOTTOM, 0, 4);
+    } // method ends
+
+    @FXML
     public void handleSaveButton() {
         newTitle = titleField.getText().trim();
         newArtist = artistField.getText().trim();
@@ -71,13 +133,15 @@ public class EditMetadataDialogController {
         if (newAlbumArt != null || !newTitle.isBlank() || !newArtist.isBlank() || !newAlbum.isBlank()) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/playlist-resources/edit-resources/ConfirmationDialog.fxml"));
-                HBox root = loader.load();
+                VBox root = loader.load();
                 ConfirmationDialogController controller = loader.getController();
                 Scene scene = new Scene(root);
                 Stage confirmationStage = new Stage();
                 confirmationStage.setTitle("Save Changes");
                 confirmationStage.initOwner(stage);
                 confirmationStage.initModality(Modality.APPLICATION_MODAL);
+                confirmationStage.initStyle(StageStyle.EXTENDED);
+                HeaderBar.setSystemButtonHeight(confirmationStage, 0);
                 confirmationStage.setResizable(false);
                 confirmationStage.setScene(scene);
                 Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/logo.png")));

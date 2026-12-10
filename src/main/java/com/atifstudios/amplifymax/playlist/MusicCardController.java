@@ -18,9 +18,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
@@ -154,6 +156,8 @@ public class MusicCardController {
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setTitle("Edit Song");
             stage.initOwner(mainStage);
             stage.setScene(scene);
@@ -184,11 +188,13 @@ public class MusicCardController {
     public void showRemoveSongDialog() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/playlist-resources/remove-song/SongRemoveDialog.fxml"));
-            HBox root = loader.load();
+            VBox root = loader.load();
             SongRemoveDialogController songRemoveDialogController = loader.getController();
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setTitle("Remove Song");
             stage.initOwner(mainStage);
             stage.setScene(scene);
@@ -216,11 +222,13 @@ public class MusicCardController {
     public void showDeleteSongDialog() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/atifstudios/amplifymax/playlist-resources/delete-song/SongDeleteDialog.fxml"));
-            HBox root = loader.load();
+            VBox root = loader.load();
             SongDeleteDialogController songDeleteDialogController = loader.getController();
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.EXTENDED);
+            HeaderBar.setSystemButtonHeight(stage, 0);
             stage.setTitle("Delete Song");
             stage.initOwner(mainStage);
             stage.setScene(scene);

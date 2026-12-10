@@ -6,7 +6,7 @@
       <option name="myIgnoreVendorSpecificProperties" value="false" />
       <option name="myCustomPropertiesList">
         <value>
-          <list size="18">
+          <list size="19">
             <item index="0" class="java.lang.String" itemvalue="-bg-color" />
             <item index="1" class="java.lang.String" itemvalue="-fx-background-color" />
             <item index="2" class="java.lang.String" itemvalue="-fx-font-size" />
@@ -25,6 +25,7 @@
             <item index="15" class="java.lang.String" itemvalue="-fx-highlight-fill" />
             <item index="16" class="java.lang.String" itemvalue="-fx-highlight-text-fill" />
             <item index="17" class="java.lang.String" itemvalue="-fx-cursor" />
+            <item index="18" class="java.lang.String" itemvalue="-fx-border-style" />
           </list>
         </value>
       </option>

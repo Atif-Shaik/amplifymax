@@ -8,9 +8,7 @@ module com.atifstudios.amplifymax {
     // Add the specific icon packs you want to use in your UI:
     requires org.kordamp.ikonli.fontawesome5;
     requires org.kordamp.ikonli.bootstrapicons;
-    requires org.kordamp.ikonli.feather;
     requires org.kordamp.ikonli.materialdesign;
-    requires org.kordamp.ikonli.coreui;
     requires org.kordamp.ikonli.carbonicons;
 
     requires com.jfoenix;

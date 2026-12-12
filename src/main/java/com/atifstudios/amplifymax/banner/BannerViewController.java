@@ -77,7 +77,7 @@ public class BannerViewController {
         // setting file chooser
         folderOpener = new FileChooser();
         folderOpener.setTitle("Select an audio file");
-        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.aac"));
+        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a"));
 
         lyricsChooser = new FileChooser();
         lyricsChooser.setTitle("Select a lyrics file");

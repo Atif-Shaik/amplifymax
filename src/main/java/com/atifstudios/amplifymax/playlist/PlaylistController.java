@@ -103,7 +103,7 @@ public class PlaylistController {
 
         folderOpener = new FileChooser();
         folderOpener.setTitle("Select an audio file");
-        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.aac"));
+        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a"));
 
         // binding
         playlistScroll.prefHeightProperty().bind(playlistView.heightProperty().multiply(0.81));

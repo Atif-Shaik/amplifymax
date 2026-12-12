@@ -80,3 +80,5 @@ To create and use a self-signed code signing certificate for the **MSIX Packagin
             ```
 
 * Step 4: Apply in MSIX Packaging Tool
+
+Note: JavaFX's Media and MediaPlayer do not support .flac .aac and .ogg files, which I will need to keep in mind so that I can later add functionality in my app for these unsupported files to play. Right now, AmplifyMax can play .mp3, .m4a, and .wav only.

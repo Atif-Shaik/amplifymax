@@ -6,7 +6,7 @@
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap uap10 desktop7 rescap">
     <!--Package created by MSIX Packaging Tool version: 1.2024.405.0-->
-    <Identity Name="AtifStudios.AmplifyMax" Publisher="CN=463EFCF3-4365-48D2-BD76-EBDDCC330727" Version="2.0.1.0" ProcessorArchitecture="x64" />
+    <Identity Name="AtifStudios.AmplifyMax" Publisher="CN=463EFCF3-4365-48D2-BD76-EBDDCC330727" Version="2.0.2.0" ProcessorArchitecture="x64" />
     <Properties>
         <DisplayName>AmplifyMax</DisplayName>
         <PublisherDisplayName>Atif Studios</PublisherDisplayName>
@@ -35,10 +35,7 @@
                         <uap:SupportedFileTypes>
                             <uap:FileType>.mp3</uap:FileType>
                             <uap:FileType>.wav</uap:FileType>
-                            <uap:FileType>.flac</uap:FileType>
                             <uap:FileType>.m4a</uap:FileType>
-                            <uap:FileType>.aac</uap:FileType>
-                            <uap:FileType>.ogg</uap:FileType>
                         </uap:SupportedFileTypes>
                         <uap:DisplayName>AmplifyMax Audio File</uap:DisplayName>
                     </uap:FileTypeAssociation>

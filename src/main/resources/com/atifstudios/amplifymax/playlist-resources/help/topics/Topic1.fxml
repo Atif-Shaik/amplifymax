@@ -13,7 +13,11 @@
     </VBox.margin>
     <Label styleClass="sub-title" text="How to play a song"/>
     <HBox spacing="10" alignment="TOP_RIGHT">
-        <Label styleClass="followup-text" wrapText="true" text="Click the Folder icon and select any supported audio file from your device. AmplifyMax will instantly load the track, leaving it queued and ready to play."/>
+        <VBox spacing="10">
+            <Label styleClass="followup-text" wrapText="true" text="Click the Folder icon and select any supported audio file from your device. AmplifyMax will instantly load the track, leaving it queued and ready to play."/>
+            <Label styleClass="followup-text" wrapText="true" text="Note: Currently, AmplifyMax only supports .mp3, .wav, and .m4a files."/>
+        </VBox>
+
         <ImageView preserveRatio="true" pickOnBounds="true" fitWidth="250">
             <Image url="@../../../../../../assets/screenshots/open_folder_button.png"/>
             <HBox.margin>

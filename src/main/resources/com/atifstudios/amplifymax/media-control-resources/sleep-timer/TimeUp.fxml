@@ -12,7 +12,7 @@
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.atifstudios.amplifymax.media.timer.TimeUpController"
-      prefHeight="175.0" prefWidth="340.0" styleClass="dialog-pane"
+      prefHeight="175.0" prefWidth="380.0" styleClass="dialog-pane"
       stylesheets="@TimeUpStyle.css" spacing="10">
 
     <HBox styleClass="custom-top-box" alignment="CENTER_LEFT" spacing="5">
@@ -31,16 +31,20 @@
         </MFXButton>
     </HBox>
 
-    <HBox spacing="5">
+    <HBox spacing="10">
         <ImageView fitWidth="60" fitHeight="60" pickOnBounds="true" preserveRatio="true">
             <Image url="@../../../../../assets/notification.png"/>
             <HBox.margin>
-                <Insets left="15"/>
+                <Insets left="20"/>
             </HBox.margin>
         </ImageView>
         <VBox>
             <Label styleClass="title" text="Time's Up!"/>
-            <Label styleClass="subtitle" wrapText="true" text="The sleep timer has turned off your music."/>
+            <Label styleClass="subtitle" wrapText="true" text="The sleep timer has turned off your music.">
+                <VBox.margin>
+                    <Insets right="20"/>
+                </VBox.margin>
+            </Label>
         </VBox>
         <VBox.margin>
             <Insets top="10"/>

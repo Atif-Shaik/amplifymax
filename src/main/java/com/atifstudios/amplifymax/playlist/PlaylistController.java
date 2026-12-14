@@ -648,7 +648,9 @@ public class PlaylistController {
         bannerViewController.resetLikeButton();
         mediaController.resetMediaSliderAndTime();
 
-        mediaController.getMediaLoader().mediaPlayer.dispose(); // releasing audio resource and stopping music
+        if (mediaController.getMediaLoader().mediaPlayer != null) {
+            mediaController.getMediaLoader().mediaPlayer.dispose(); // releasing audio resource and stopping music
+        } // end
 
         playPauseBtn.setGraphic(play);
         isMusicLoaded = false;

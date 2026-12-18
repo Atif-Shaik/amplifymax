@@ -77,7 +77,7 @@ public class BannerViewController {
         // setting file chooser
         folderOpener = new FileChooser();
         folderOpener.setTitle("Select an audio file");
-        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a"));
+        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a", "*.aif", "*.aiff"));
 
         lyricsChooser = new FileChooser();
         lyricsChooser.setTitle("Select a lyrics file");
@@ -445,6 +445,7 @@ public class BannerViewController {
     public void deleteLyrics() {
         isLyricsHas = false;
         lyrics.clear();
+        Lyrics.set("");
         PlaylistRepository.updateLyricsPath(song.id(), null);
 
         try {

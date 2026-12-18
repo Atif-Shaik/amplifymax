@@ -23,6 +23,7 @@ public class MetaDataManager {
     private String title, artist, album;
     private Image albumArt;
     private Tag tag;
+    
 
     public String getTitle() {
         return title;
@@ -46,6 +47,28 @@ public class MetaDataManager {
             AudioFile audioFile = AudioFileIO.read(songFile);
             Tag tag = audioFile.getTag();
 
+            if (tag == null) {
+                tag = audioFile.createDefaultTag();
+                audioFile.setTag(tag);
+            } // ends
+
+            if (tag.isEmpty()) {
+                tag.setField(FieldKey.TITLE, "Untitled");
+                tag.setField(FieldKey.ARTIST, "Unknown Artist");
+                tag.setField(FieldKey.ALBUM, "Unknown Album");
+
+                title = "Untitled";
+                artist = "Unknown Artist";
+                album = "Unknown Album";
+                albumArt = new Image(Objects.requireNonNull(MetaDataManager.class.getResourceAsStream("/assets/logo.png")));
+                try {
+                    audioFile.commit();
+                } catch (CannotWriteException e) {
+                    throw new RuntimeException(e);
+                }
+                return;
+            } // end
+            
             Artwork artwork = tag.getFirstArtwork();
             if (artwork != null) {
                 ByteArrayInputStream inputStream = new ByteArrayInputStream(artwork.getBinaryData());
@@ -73,50 +96,37 @@ public class MetaDataManager {
     public boolean editAudioTags(SongTagData songTagData) {
         try {
             AudioFile audioFile = AudioFileIO.read(new File(songTagData.songPath()));
-            boolean result = ensureTagWritable(audioFile);
 
-            if (result) {
-                if (songTagData.imageFile() != null) {
-                    Artwork artwork = ArtworkFactory.createArtworkFromFile(songTagData.imageFile());
-                    tag.setField(artwork);
-                } // end
+            tag = audioFile.getTag();
 
-                if (!songTagData.title().isBlank()) {
-                    tag.setField(FieldKey.TITLE, songTagData.title());
-                } // end
-
-                if (!songTagData.artist().isBlank()) {
-                    tag.setField(FieldKey.ARTIST, songTagData.artist());
-                } // end
-
-                if (!songTagData.album().isBlank()) {
-                    tag.setField(FieldKey.ALBUM, songTagData.album());
-                } // end
-
-                audioFile.commit();
-                return true;
-            } else {
+            if (tag == null) {
                 return false;
             }
+
+            if (songTagData.imageFile() != null && songTagData.imageFile().exists()) {
+                tag.deleteArtworkField(); // Clear old artwork first to prevent chunk corruption
+                Artwork artwork = ArtworkFactory.createArtworkFromFile(songTagData.imageFile());
+                tag.setField(artwork);
+            } // end
+
+            if (!songTagData.title().isBlank()) {
+                tag.setField(FieldKey.TITLE, songTagData.title());
+            } // end
+
+            if (!songTagData.artist().isBlank()) {
+                tag.setField(FieldKey.ARTIST, songTagData.artist());
+            } // end
+
+            if (!songTagData.album().isBlank()) {
+                tag.setField(FieldKey.ALBUM, songTagData.album());
+            } // end
+
+            audioFile.commit();
+            return true;
         } catch (CannotReadException | IOException | TagException | ReadOnlyFileException | InvalidAudioFrameException |
                  CannotWriteException e) {
             return false;
         }
-    } // method ends
-
-    private boolean ensureTagWritable(AudioFile audioFile) {
-        if (audioFile == null) return false;
-
-        // Get the existing tag, or create a brand-new default one if it's missing
-        Tag tag = audioFile.getTagOrCreateDefault(); // Safety fallback in case the library fails to allocate a tag
-        if (tag == null) return false;
-        this.tag = tag;
-
-        // leave ID3v1Tag out to prevent user metadata from being truncated to 30 characters
-        if (tag instanceof org.jaudiotagger.tag.id3.ID3v1Tag) return false;
-
-        String format = audioFile.getAudioHeader().getFormat();
-        return format != null && !format.isBlank();
     } // method ends
 
 } // class ends

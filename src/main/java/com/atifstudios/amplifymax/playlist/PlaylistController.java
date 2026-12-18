@@ -103,7 +103,7 @@ public class PlaylistController {
 
         folderOpener = new FileChooser();
         folderOpener.setTitle("Select an audio file");
-        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a"));
+        folderOpener.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Audio Files","*.mp3", "*.wav", "*.m4a", "*.aif", "*.aiff"));
 
         // binding
         playlistScroll.prefHeightProperty().bind(playlistView.heightProperty().multiply(0.81));
@@ -550,6 +550,10 @@ public class PlaylistController {
     } // method ends
 
     public void updateUIFromMetadataEditor(SongTagData songTagData) {
+
+        if (loadedSong == null) return;
+        else if (loadedSong.isFilePathNull()) return;
+
         if (loadedSong.filePath().equals(songTagData.songPath())) {
             if (songTagData.albumArt() != null) {
                 banner.setImage(songTagData.albumArt());
@@ -572,7 +576,7 @@ public class PlaylistController {
             if (!songTagData.album().isBlank()) {
                 mediaController.getMediaLoader().setAlbum(songTagData.album());
             } // end
-        } // main if
+        } // if end
     } // method ends
 
     public void removeSongFromPlaylist(MusicCardController controller) {
